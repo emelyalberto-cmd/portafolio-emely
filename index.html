@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emely Alberto | Desarrolladora Web</title>
+  <meta name="description" content="Portafolio y CV interactivo de Emely Esther Alberto Castro — Desarrolladora Web Frontend, WordPress, SQL, Marketing y Comunicación en San Francisco de Macorís.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Atmósfera de fondo con símbolos de código flotantes -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="floating-layer" aria-hidden="true">
+    <span class="float-symbol s1" data-speed="0.14">&lt;/&gt;</span>
+    <span class="float-symbol s2" data-speed="-0.18">{ }</span>
+    <span class="float-symbol s3" data-speed="0.22">*</span>
+    <span class="float-symbol s4" data-speed="-0.12">//</span>
+    <span class="float-symbol s5" data-speed="0.19">( )</span>
+    <span class="float-symbol s6" data-speed="-0.16">;</span>
+  </div>
+
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a href="#inicio" class="logo">&lt;Emely/&gt;</a>
+
+      <div class="nav-right">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma entre español e inglés">
+          <span class="active" data-lang="es">ES</span>
+          <span class="sep">|</span>
+          <span data-lang="en">EN</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre-mi" class="nav-link" data-i18n="nav_about">Sobre mí</a></li>
+        <li><a href="#cv" class="nav-link" data-i18n="nav_cv">CV</a></li>
+        <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-link" data-i18n="nav_contact">Contacto</a></li>
+        <li><a href="assets/cv-emely.pdf" download class="btn btn-primary btn-sm magnetic" data-i18n="nav_download">Descargar CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <span class="badge" data-i18n="hero_badge">Disponible • San Francisco de Macorís, RD</span>
+        <h1 class="hero-title" data-i18n-html="hero_title">
+          Código limpio con alma <span class="italic-accent">creativa</span>.
+        </h1>
+        <p class="role-line">
+          <span class="prompt">&gt;</span>
+          <span class="name-tag">Emely Alberto</span>
+          <span class="slash">//</span>
+          <span id="typewriter" aria-live="polite"></span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Combino desarrollo web con estrategia de marketing, comunicación y dominio del inglés C2 para construir sitios rápidos, responsivos y con criterio visual.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary btn-liquid magnetic" data-i18n="hero_cta_projects">Ver proyectos</a>
+          <a href="assets/cv-emely.pdf" download class="btn btn-outline magnetic" data-i18n="hero_cta_cv">Descargar CV.pdf</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="code-card tilt-card" data-tilt>
+          <div class="code-top">
+            <span class="dot-ui"></span>
+            <span class="dot-ui"></span>
+            <span class="dot-ui"></span>
+            <span class="file-name" data-i18n="json_file">perfil.json</span>
+          </div>
+          <pre><code id="jsonCode"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta infinita -->
+    <div class="marquee" aria-label="Tecnologías y habilidades">
+      <div class="marquee-track">
+        <span>HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing INFOTEP • Inglés C2 • Propiedad Intelectual ONDA • </span>
+        <span aria-hidden="true">HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing INFOTEP • Inglés C2 • Propiedad Intelectual ONDA • </span>
+      </div>
+    </div>
+
+    <!-- Sobre mí / Bento Grid -->
+    <section id="sobre-mi" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="about_eyebrow">01 / Perfil</span>
+        <h2 data-i18n="about_title">Código con visión comercial</h2>
+      </div>
+
+      <div class="bento-grid bento-six">
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">01</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 data-i18n="b1_title">Desarrollo Web &amp; Datos</h3>
+          <p data-i18n="b1_desc">Formación técnica de 3 años en Desarrollo y Administración de Aplicaciones Informáticas con énfasis en web, multimedia y bases de datos. Maquetación limpia y responsiva tanto en código puro como en WordPress, usando Git para control de versiones.</p>
+          <div class="tag-list">
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">SQL</span>
+          </div>
+        </article>
+
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">02</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="b2_title">Inglés C2</h3>
+          <p data-i18n-html="b2_desc">Dominio avanzado puesto en práctica como <strong>traductora, docente y tutora</strong> (incluyendo el Domínico Americano). Me permite leer documentación técnica, colaborar en entornos bilingües y adaptar contenido digital con precisión natural.</p>
+        </article>
+
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">03</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="b3_title">Marketing &amp; Comunicación</h3>
+          <p data-i18n="b3_desc">Técnico en Marketing (INFOTEP) y dos años como Secretaria de Comunicaciones en el Benemérito Cuerpo de Bomberos de SFM. Aporto estructura, redacción clara y enfoque estratégico para que cada proyecto comunique bien la identidad de la marca.</p>
+        </article>
+
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">04</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3 data-i18n="b4_title">Creatividad &amp; Atención al detalle</h3>
+          <p data-i18n="b4_desc">Cuidado minucioso en la jerarquía visual, la tipografía, el espaciado y la experiencia en cada pantalla. Disfruto proponer soluciones estéticas y funcionales que hagan que el resultado final se sienta pulido y único.</p>
+        </article>
+
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">05</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="b5_title">Propiedad Intelectual &amp; Ética Digital</h3>
+          <p data-i18n="b5_desc">Formación en Propiedad Intelectual y Derechos de Autor (ONDA). Criterio claro para trabajar con marcas, licencias de imágenes, tipografías y recursos multimedia respetando la normativa vigente en proyectos de agencia.</p>
+        </article>
+
+        <article class="bento-card tilt-card reveal" data-tilt>
+          <span class="card-num" aria-hidden="true">06</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="b6_title">Soporte Técnico &amp; Organización</h3>
+          <p data-i18n="b6_desc">Experiencia práctica resolviendo incidencias, dando mantenimiento a equipos y manteniendo archivos digitales en orden. Capacidad para documentar procesos y sostener la operación diaria con autonomía.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CV Interactivo -->
+    <section id="cv" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="cv_eyebrow">02 / Currículum</span>
+        <h2 data-i18n="cv_title">Trayectoria interactiva</h2>
+      </div>
+
+      <div class="tabs-bar reveal" role="tablist" aria-label="Secciones del currículum">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-exp" id="tab-exp" data-i18n="tab_exp">Experiencia</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-edu" id="tab-edu" data-i18n="tab_edu">Formación</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-i18n="tab_skills">Habilidades</button>
+      </div>
+
+      <div class="tab-panels reveal">
+        <!-- Experiencia -->
+        <div class="tab-panel active" id="panel-exp" role="tabpanel" aria-labelledby="tab-exp">
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="time-label">2024 — 2026</span>
+              <h3 data-i18n="exp1_title">Secretaria de Comunicaciones</h3>
+              <p class="place" data-i18n="exp1_place">Benemérito Cuerpo de Bomberos SFM (Dpto. Voluntario)</p>
+              <p data-i18n="exp1_desc">Gestión de comunicación interna y externa, redacción y revisión de comunicados oficiales, organización documental y coordinación de mensajes institucionales.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="time-label" data-i18n="exp2_time">Voluntariado</span>
+              <h3 data-i18n="exp2_title">Subencargada de Unidad de Informática</h3>
+              <p class="place" data-i18n="exp2_place">Benemérito Cuerpo de Bomberos SFM (Dpto. Voluntario)</p>
+              <p data-i18n="exp2_desc">Soporte técnico diario, mantenimiento preventivo de equipos, administración de recursos tecnológicos y apoyo operativo en herramientas digitales.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="time-label" data-i18n="exp3_time">Docencia &amp; Idiomas</span>
+              <h3 data-i18n="exp3_title">Docente y Tutora de Inglés</h3>
+              <p class="place" data-i18n="exp3_place">Instituto Cultural Domínico Americano</p>
+              <p data-i18n="exp3_desc">Enseñanza y acompañamiento académico a estudiantes en el dominio del idioma inglés, preparando lecciones claras, evaluaciones y apoyo personalizado.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="time-label" data-i18n="exp4_time">Práctica Profesional</span>
+              <h3 data-i18n="exp4_title">Traductora, Docente y Tutora de Inglés</h3>
+              <p class="place" data-i18n="exp4_place">Experiencia independiente y académica</p>
+              <p data-i18n="exp4_desc">Traducción de textos y acompañamiento personalizado en el aprendizaje del idioma inglés, fortaleciendo la comunicación clara y la capacidad de explicar conceptos complejos.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="time-label" data-i18n="exp5_time">Pasantía</span>
+              <h3 data-i18n="exp5_title">Pasante de Informática / Área Técnica</h3>
+              <p class="place" data-i18n="exp5_place">Centro Médico Docente Siglo 21</p>
+              <p data-i18n="exp5_desc">Apoyo en procesos tecnológicos, manejo confidencial de registros e información y experiencia práctica en un entorno institucional de alta exigencia.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Formación -->
+        <div class="tab-panel" id="panel-edu" role="tabpanel" aria-labelledby="tab-edu">
+          <div class="edu-grid">
+            <article class="edu-card">
+              <span class="time-label" data-i18n="edu1_time">Duración: 3 años</span>
+              <h3 data-i18n="edu1_title">Técnico en Programación</h3>
+              <p class="place" data-i18n="edu1_place">Desarrollo y Administración de Aplicaciones Informáticas</p>
+              <p data-i18n="edu1_desc">Programa técnico integral de 3 años con énfasis en desarrollo web, multimedia y administración de bases de datos (SQL).</p>
+            </article>
+
+            <article class="edu-card">
+              <span class="time-label">INFOTEP</span>
+              <h3 data-i18n="edu2_title">Técnico en Marketing</h3>
+              <p class="place" data-i18n="edu2_place">Mercadeo y Estrategia Comercial</p>
+              <p data-i18n="edu2_desc">Formación enfocada en posicionamiento de marca, planificación comercial y comunicación efectiva para entornos digitales y tradicionales.</p>
+            </article>
+
+            <article class="edu-card">
+              <span class="time-label">ONDA</span>
+              <h3 data-i18n="edu3_title">Propiedad Intelectual y Derechos de Autor</h3>
+              <p class="place" data-i18n="edu3_place">Oficina Nacional de Derecho de Autor</p>
+              <p data-i18n="edu3_desc">Criterio legal y ético para el manejo responsable de marcas, licencias, contenido y recursos multimedia en proyectos creativos y web.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Habilidades -->
+        <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
+          <p class="skills-hint">
+            <span class="hint-dot" aria-hidden="true"></span>
+            <span data-i18n="skills_hint">¿No sabes qué hace alguna de estas herramientas? Haz clic en cualquier habilidad para ver una explicación rápida.</span>
+          </p>
+
+          <div class="skills-grid">
+            <div class="skill-group">
+              <h3 data-i18n="sg1_title">Frontend &amp; Web</h3>
+              <div class="tag-list">
+                <button type="button" class="tag skill-btn" data-skill="HTML5">HTML5</button>
+                <button type="button" class="tag skill-btn" data-skill="CSS3 / Responsive">CSS3 / Responsive</button>
+                <button type="button" class="tag skill-btn" data-skill="JavaScript (ES6+)">JavaScript (ES6+)</button>
+                <button type="button" class="tag skill-btn" data-skill="React">React</button>
+                <button type="button" class="tag skill-btn" data-skill="WordPress">WordPress</button>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3 data-i18n="sg2_title">Datos &amp; Herramientas</h3>
+              <div class="tag-list">
+                <button type="button" class="tag skill-btn" data-skill="SQL">SQL</button>
+                <button type="button" class="tag skill-btn" data-skill="Git">Git</button>
+                <button type="button" class="tag skill-btn" data-skill="GitHub">GitHub</button>
+                <button type="button" class="tag skill-btn" data-skill="VS Code">VS Code</button>
+                <button type="button" class="tag skill-btn" data-skill="DevTools">DevTools</button>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3 data-i18n="sg3_title">Comunicación &amp; Idiomas</h3>
+              <div class="tag-list">
+                <button type="button" class="tag skill-btn" data-skill="Marketing Digital" data-i18n="sk_marketing">Marketing Digital</button>
+                <button type="button" class="tag skill-btn" data-skill="Redacción Institucional" data-i18n="sk_writing">Redacción Institucional</button>
+                <button type="button" class="tag skill-btn" data-skill="Derechos de Autor" data-i18n="sk_ip">Derechos de Autor</button>
+                <button type="button" class="tag skill-btn" data-skill="Inglés C2" data-i18n="sk_english">Inglés C2</button>
+                <button type="button" class="tag skill-btn" data-skill="Atención al detalle" data-i18n="sk_detail">Atención al detalle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos con miniaturas visuales -->
+    <section id="proyectos" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="projects_eyebrow">03 / Trabajo</span>
+        <h2 data-i18n="projects_title">Proyectos seleccionados</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Proyecto 1: Portafolio -->
+        <article class="project-card tilt-card reveal" data-tilt>
+          <div class="project-preview preview-portfolio" aria-hidden="true">
+            <span class="preview-pill">&lt;Emely/&gt;</span>
+            <span class="preview-sub">Lemon Chiffon × Rosewood</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">HTML • CSS • JS</div>
+              <h3 data-i18n="p1_title">Portafolio &amp; CV Interactivo</h3>
+              <p data-i18n="p1_desc">Este mismo sitio: diseño editorial Mobile-First sin librerías pesadas, selector bilingüe ES/EN, paralaje, efecto typewriter y CV interactivo.</p>
+            </div>
+            <a href="#inicio" class="text-link" data-i18n="project_link_self">Explorar esta página →</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Clínica Dental Aurora -->
+        <article class="project-card tilt-card reveal" data-tilt>
+          <div class="project-preview preview-aurora" aria-hidden="true">
+            <svg class="preview-icon" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M21 8c-7 0-12 6-12 14 0 9 5 15 6 23 1 7 2 13 6 13 4 0 5-7 6-13 1-4 3-5 5-5s4 1 5 5c1 6 2 13 6 13 4 0 5-6 6-13 1-8 6-14 6-23 0-8-5-14-12-14-5 0-8 3-11 3s-6-3-11-3z"/>
+            </svg>
+            <span class="preview-title">Clínica Aurora</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta" data-i18n="p2_meta">Landing Clínica • UI/UX</div>
+              <h3>Clínica Dental Aurora</h3>
+              <p data-i18n="p2_desc">Sitio web ficticio para una clínica odontológica, con carrusel interactivo, contadores animados, acordeón de preguntas frecuentes, detalles con paralaje y formulario de citas.</p>
+            </div>
+            <a href="landing-corporativa.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: Cheryl Café -->
+        <article class="project-card tilt-card reveal" data-tilt>
+          <div class="project-preview preview-cheryl" aria-hidden="true">
+            <svg class="preview-icon" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10c6 8 11 17 12 28M32 10c-7 7-13 16-14 26" stroke="#FAF3EB" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="18" cy="44" r="10" fill="#C41E3A"/>
+              <circle cx="44" cy="46" r="10" fill="#C41E3A"/>
+              <circle cx="15" cy="41" r="2.2" fill="#FFFFFF" opacity="0.7"/>
+            </svg>
+            <span class="preview-title">Cheryl <em style="color: #FF7A90;">Café</em></span>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta" data-i18n="p3_meta">JavaScript • E-commerce Demo</div>
+              <h3>Cheryl Café</h3>
+              <p data-i18n="p3_desc">Web interactiva para cafetería artesanal ficticia con menú filtrable de 22 productos, carrito lateral, ID de cliente aleatorio, animación de celebración y factura descargable en PDF.</p>
+            </div>
+            <a href="panel-gestion.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contacto -->
+  <footer id="contacto" class="site-footer">
+    <div class="container footer-inner reveal">
+      <span class="eyebrow light" data-i18n="contact_eyebrow">04 / Contacto</span>
+      <h2 data-i18n="contact_title">¿Trabajamos juntos?</h2>
+      <p data-i18n="contact_desc">Disponible para aportar desarrollo web, criterio visual y soporte técnico en San Francisco de Macorís o remoto.</p>
+
+      <div class="footer-actions">
+        <button class="btn btn-light magnetic" id="copyEmail" data-email="Emely.e.alberto@gmail.com" data-i18n="copy_email">
+          Copiar correo: Emely.e.alberto@gmail.com
+        </button>
+        <a href="https://wa.me/18297029777" target="_blank" rel="noopener noreferrer" class="btn btn-accent magnetic">
+          WhatsApp (829-702-9777)
+        </a>
+        <a href="assets/cv-emely.pdf" download class="btn btn-outline-light magnetic" data-i18n="nav_download">
+          Descargar CV.pdf
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Emely Esther Alberto Castro</span>
+        <span data-i18n="footer_built">Hecho con HTML, CSS &amp; JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pop-up explicativo de habilidades -->
+  <div class="modal-backdrop" id="skillModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+      <button type="button" class="modal-close" id="closeSkillModal" aria-label="Cerrar explicación">&times;</button>
+      <span class="eyebrow" id="skillModalCategory">Habilidad</span>
+      <h3 id="skillModalTitle"></h3>
+      <p id="skillModalDesc"></p>
+      <p class="modal-use"><strong data-i18n="modal_use_label">¿Para qué sirve en un proyecto?</strong> <span id="skillModalUse"></span></p>
+      <button type="button" class="btn btn-primary" id="skillModalDone" data-i18n="modal_done">Entendido</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
