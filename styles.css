@@ -619,7 +619,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Responsive + Carrusel en móviles */
+/* Responsive + Carrusel y nav arreglado en móviles */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; }
   .bento-grid, .edu-grid, .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
@@ -628,6 +628,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @media (max-width: 720px) {
   .menu-toggle { display: flex; }
   .cursor-glow { display: none; }
+
+  .nav {
+    padding-block: 0.75rem;
+    gap: 0.5rem;
+  }
+  .logo {
+    font-size: 1.05rem;
+  }
+  .nav-right {
+    gap: 0.65rem;
+  }
 
   .nav-links {
     position: absolute;
@@ -642,6 +653,23 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     display: none;
   }
   .nav-links.open { display: flex; }
+
+  /* Arreglo de las pestañas Experiencia / Formación / Habilidades */
+  .tabs-bar {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: 16px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.82rem;
+    text-align: center;
+    white-space: nowrap;
+  }
 
   .edu-grid, .skills-grid, .projects-grid { grid-template-columns: 1fr; }
 
