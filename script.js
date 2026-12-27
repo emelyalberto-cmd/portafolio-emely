@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Marketing Digital': { category: 'Comunicación & Idiomas', desc: 'Estrategias para posicionar una marca en internet.', use: 'Alinear cada sección web con la audiencia.' },
       'Redacción Institucional': { category: 'Comunicación & Idiomas', desc: 'Escritura clara y profesional en nombre de una organización.', use: 'Textos web, correos y comunicados confiables.' },
       'Derechos de Autor': { category: 'Comunicación & Idiomas', desc: 'Protección legal de obras, marcas y recursos digitales.', use: 'Usar licencias e imágenes sin riesgos legales.' },
-      'Inglés C2': { category: 'Comunicación & Idiomas', desc: 'Dominio completo del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
+      'Inglés C2': { category: 'Comunicación & Idiomas', desc: 'Dominio del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
       'Atención al detalle': { category: 'Comunicación & Idiomas', desc: 'Revisión minuciosa de diseño, ortografía y funcionamiento.', use: 'Entregar sitios pulidos sin fallos visibles.' }
     },
     en: {
