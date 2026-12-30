@@ -7,8 +7,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const floatSymbols = document.querySelectorAll('.float-symbol');
   const jsonCodeEl = document.getElementById('jsonCode');
   const cursorGlow = document.getElementById('cursorGlow');
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Opción 4: Modo Café Nocturno (guarda preferencia en localStorage)
+  function setTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    if (themeIcon) themeIcon.textContent = dark ? '☀️' : '☕';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo Café Nocturno');
+    }
+    try { localStorage.setItem('emely_theme', dark ? 'dark' : 'light'); } catch {}
+  }
+
+  try {
+    if (localStorage.getItem('emely_theme') === 'dark') setTheme(true);
+  } catch {}
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      setTheme(!document.body.classList.contains('dark-mode'));
+    });
+  }
 
   // Resplandor ambiental siguiendo el cursor (solo escritorio)
   if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
@@ -84,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Traducciones completas
   const translations = {
     es: {
-      nav_responsive: 'Responsive',
+      nav_services: 'Servicios',
       nav_about: 'Enfoque',
       nav_cv: 'CV',
       nav_projects: 'Proyectos',
@@ -103,6 +125,18 @@ document.addEventListener('DOMContentLoaded', () => {
       resp_hint_desktop: 'Vista panorámica • 3 columnas',
       resp_hint_tablet: 'Vista intermedia • 2 columnas',
       resp_hint_mobile: 'Vista móvil • 1 columna cómoda',
+      srv_eyebrow: 'Freelance',
+      srv_title: '¿Qué puedo hacer por tu negocio?',
+      srv1_tag: 'Rápido & directo',
+      srv1_title: 'Landing Page',
+      srv1_desc: 'Una página clara y moderna para presentar tus servicios, responder dudas frecuentes y llevar clientes directo a tu WhatsApp.',
+      srv2_tag: 'Escalable',
+      srv2_title: 'Sitio Web / Catálogo',
+      srv2_desc: 'Menús filtrables, galerías o páginas administrables en WordPress para que tu negocio muestre lo que vende de forma ordenada.',
+      srv3_tag: 'Mejoras',
+      srv3_title: 'Soporte & Rediseño',
+      srv3_desc: 'Si tu web se ve mal en el celular, carga lento o luce anticuada, la reorganizo para que funcione bien y se vea profesional.',
+      srv_cta: 'Cotizar idea →',
       about_title: 'Enfoque',
       b1_title: 'Desarrollo Web',
       b1_desc: 'Sitios responsivos en HTML, CSS, JS, React o WordPress, con control de versiones en Git y bases de datos SQL.',
@@ -163,6 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
       p3_desc: 'Web interactiva para cafetería artesanal ficticia con menú filtrable de 22 productos, carrito lateral, ID de cliente aleatorio, animación de celebración y factura descargable en PDF.',
       project_link: 'Ver detalle →',
       project_link_self: 'Explorar esta página →',
+      case_btn: '¿Cómo lo hice?',
+      case_eyebrow: 'Caso de estudio',
+      case_challenge_label: 'El reto',
+      case_solution_label: 'Qué resolví',
+      case_stack_label: 'Qué usé',
       contact_title: '¿Trabajamos juntos?',
       contact_desc: 'Abierta a nuevos proyectos, colaboraciones y oportunidades en agencias.',
       copy_email: 'Copiar correo: Emely.e.alberto@gmail.com',
@@ -171,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_done: 'Entendido'
     },
     en: {
-      nav_responsive: 'Responsive',
+      nav_services: 'Services',
       nav_about: 'Focus',
       nav_cv: 'Resume',
       nav_projects: 'Projects',
@@ -190,6 +229,18 @@ document.addEventListener('DOMContentLoaded', () => {
       resp_hint_desktop: 'Widescreen view • 3 columns',
       resp_hint_tablet: 'Tablet view • 2 columns',
       resp_hint_mobile: 'Mobile view • 1 clean column',
+      srv_eyebrow: 'Freelance',
+      srv_title: 'What can I build for your business?',
+      srv1_tag: 'Fast & direct',
+      srv1_title: 'Landing Page',
+      srv1_desc: 'A clean, modern page to showcase your services, answer FAQs, and send leads straight to your WhatsApp.',
+      srv2_tag: 'Scalable',
+      srv2_title: 'Website / Catalog',
+      srv2_desc: 'Filterable menus, galleries, or WordPress-managed sites so customers can browse what you sell easily.',
+      srv3_tag: 'Upgrades',
+      srv3_title: 'Support & Redesign',
+      srv3_desc: 'If your site breaks on mobile, loads slowly, or feels outdated, I reorganize it so it runs smoothly and looks sharp.',
+      srv_cta: 'Ask for a quote →',
       about_title: 'Focus',
       b1_title: 'Web Dev',
       b1_desc: 'Responsive sites in HTML, CSS, JS, React, or WordPress, using Git version control and SQL databases.',
@@ -250,12 +301,61 @@ document.addEventListener('DOMContentLoaded', () => {
       p3_desc: 'Interactive website for a fictional artisan café with a filterable 22-item menu, slide-out cart drawer, random client ID, celebration animation, and PDF invoice download.',
       project_link: 'View project →',
       project_link_self: 'Explore this page →',
+      case_btn: 'How I built it',
+      case_eyebrow: 'Case study',
+      case_challenge_label: 'The challenge',
+      case_solution_label: 'What I solved',
+      case_stack_label: 'Tech used',
       contact_title: "Let's work together",
       contact_desc: 'Open to new projects, collaborations, and agency opportunities.',
       copy_email: 'Copy email: Emely.e.alberto@gmail.com',
       footer_built: 'HTML, CSS & JS',
       modal_use_label: 'Project use:',
       modal_done: 'Got it'
+    }
+  };
+
+  // Opción 2: Datos de los Casos de Estudio cortos
+  const caseStudies = {
+    es: {
+      portfolio: {
+        title: 'Portafolio & CV Interactivo',
+        challenge: 'Mostrar mi perfil técnico, bilingüe y creativo sin que se sienta como una plantilla genérica ni obligar al usuario a leer bloques largos en el celular.',
+        solution: 'Implementé un selector ES/EN en vivo, un marco responsive interactivo, carrusel móvil para el perfil, pestañas para el CV y modo Café Nocturno guardado en localStorage.',
+        stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Git & Vercel']
+      },
+      aurora: {
+        title: 'Clínica Dental Aurora',
+        challenge: 'Diseñar una landing odontológica que transmita calma y confianza, y que permita consultar dudas y agendar una cita rápido desde cualquier pantalla.',
+        solution: 'Organicé la página con carrusel interactivo, contadores animados, acordeón de preguntas frecuentes y un formulario de citas claro y responsivo.',
+        stack: ['HTML5', 'CSS3 Responsive', 'JavaScript', 'UI/UX']
+      },
+      cheryl: {
+        title: 'Cheryl Café',
+        challenge: 'Crear una experiencia de pedido digital fluida para una cafetería artesanal ficticia con muchos productos, sin perder orden en móvil.',
+        solution: 'Desarrollé un menú filtrable de 22 ítems, buscador en vivo, carrito lateral con cálculo de ITBIS (18%), ID de cliente aleatorio y factura descargable en PDF.',
+        stack: ['HTML5', 'CSS3', 'JavaScript', 'Print-to-PDF']
+      }
+    },
+    en: {
+      portfolio: {
+        title: 'Interactive Portfolio & CV',
+        challenge: 'Showcasing my technical, bilingual, and creative profile without feeling like a generic template or forcing long scrolling on mobile.',
+        solution: 'Built a live ES/EN switcher, an interactive morphing responsive preview, mobile carousel for profile cards, tabbed resume, and persistent Dark Café mode.',
+        stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Git & Vercel']
+      },
+      aurora: {
+        title: 'Clínica Dental Aurora',
+        challenge: 'Designing a dental clinic landing page that feels calm and trustworthy while making FAQs and booking easy on any screen.',
+        solution: 'Structured the site with an interactive carousel, animated counters, FAQ accordion, and a clean responsive booking form.',
+        stack: ['HTML5', 'CSS3 Responsive', 'JavaScript', 'UI/UX']
+      },
+      cheryl: {
+        title: 'Cheryl Café',
+        challenge: 'Building a smooth digital ordering flow for a fictional artisan café with 22 products without cluttering mobile screens.',
+        solution: 'Created a filterable 22-item menu, live search bar, slide-out cart with 18% tax calculation, random client ID generator, and PDF invoice download.',
+        stack: ['HTML5', 'CSS3', 'JavaScript', 'Print-to-PDF']
+      }
     }
   };
 
@@ -338,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Selector interactivo de dispositivo (morphing)
+  // Selector interactivo de dispositivo
   if (morphFrame && switchBtns.length) {
     switchBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -393,17 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     carousel.addEventListener('scroll', updateActiveDot, { passive: true });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        carousel.scrollBy({ left: -carousel.offsetWidth * 0.85, behavior: 'smooth' });
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        carousel.scrollBy({ left: carousel.offsetWidth * 0.85, behavior: 'smooth' });
-      });
-    }
+    if (prevBtn) prevBtn.addEventListener('click', () => carousel.scrollBy({ left: -carousel.offsetWidth * 0.85, behavior: 'smooth' }));
+    if (nextBtn) nextBtn.addEventListener('click', () => carousel.scrollBy({ left: carousel.offsetWidth * 0.85, behavior: 'smooth' }));
   }
 
   // Typewriter
@@ -413,9 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
       es: ['Desarrolladora Web', 'Frontend & React', 'WordPress & SQL', 'Inglés C2'],
       en: ['Web Developer', 'Frontend & React', 'WordPress & SQL', 'C2 English']
     };
-    let roleIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
+    let roleIdx = 0, charIdx = 0, deleting = false;
 
     function tickType() {
       const list = rolesByLang[currentLang];
@@ -493,7 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pop-up de habilidades
+  // Modal de Habilidades
   const skillModal = document.getElementById('skillModal');
   const skillModalCategory = document.getElementById('skillModalCategory');
   const skillModalTitle = document.getElementById('skillModalTitle');
@@ -520,14 +609,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const closeBtn = document.getElementById('closeSkillModal');
-  const doneBtn = document.getElementById('skillModalDone');
-  if (closeBtn) closeBtn.addEventListener('click', closeSkillModal);
-  if (doneBtn) doneBtn.addEventListener('click', closeSkillModal);
-  if (skillModal) {
-    skillModal.addEventListener('click', e => { if (e.target === skillModal) closeSkillModal(); });
+  if (document.getElementById('closeSkillModal')) document.getElementById('closeSkillModal').addEventListener('click', closeSkillModal);
+  if (document.getElementById('skillModalDone')) document.getElementById('skillModalDone').addEventListener('click', closeSkillModal);
+  if (skillModal) skillModal.addEventListener('click', e => { if (e.target === skillModal) closeSkillModal(); });
+
+  // Opción 2: Modal de Caso de Estudio
+  const caseModal = document.getElementById('caseModal');
+  const caseModalTitle = document.getElementById('caseModalTitle');
+  const caseChallenge = document.getElementById('caseChallenge');
+  const caseSolution = document.getElementById('caseSolution');
+  const caseStack = document.getElementById('caseStack');
+
+  function closeCaseModal() {
+    if (!caseModal) return;
+    caseModal.classList.remove('open');
+    caseModal.setAttribute('aria-hidden', 'true');
   }
+
+  document.querySelectorAll('.case-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.case;
+      const data = caseStudies[currentLang][id];
+      if (!data || !caseModal) return;
+      caseModalTitle.textContent = data.title;
+      caseChallenge.textContent = data.challenge;
+      caseSolution.textContent = data.solution;
+      caseStack.innerHTML = data.stack.map(t => `<span class="tag">${t}</span>`).join('');
+      caseModal.classList.add('open');
+      caseModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  if (document.getElementById('closeCaseModal')) document.getElementById('closeCaseModal').addEventListener('click', closeCaseModal);
+  if (document.getElementById('caseModalDone')) document.getElementById('caseModalDone').addEventListener('click', closeCaseModal);
+  if (caseModal) caseModal.addEventListener('click', e => { if (e.target === caseModal) closeCaseModal(); });
+
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && skillModal && skillModal.classList.contains('open')) closeSkillModal();
+    if (e.key === 'Escape') {
+      closeSkillModal();
+      closeCaseModal();
+    }
   });
 });

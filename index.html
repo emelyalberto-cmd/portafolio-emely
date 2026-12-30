@@ -36,6 +36,10 @@
       <a href="#inicio" class="logo">&lt;Emely/&gt;</a>
 
       <div class="nav-right">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo Café Nocturno" title="Modo Café Nocturno">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☕</span>
+        </button>
+
         <button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
           <span class="active" data-lang="es">ES</span>
           <span class="sep">|</span>
@@ -49,7 +53,7 @@
       </div>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#responsive" class="nav-link" data-i18n="nav_responsive">Responsive</a></li>
+        <li><a href="#servicios" class="nav-link" data-i18n="nav_services">Servicios</a></li>
         <li><a href="#sobre-mi" class="nav-link" data-i18n="nav_about">Enfoque</a></li>
         <li><a href="#cv" class="nav-link" data-i18n="nav_cv">CV</a></li>
         <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
@@ -101,7 +105,7 @@
       </div>
     </div>
 
-    <!-- Sección Responsive interactiva (justo arriba para que destaque) -->
+    <!-- Sección Responsive interactiva -->
     <section id="responsive" class="section container">
       <div class="resp-card reveal">
         <div class="resp-copy">
@@ -134,7 +138,6 @@
             </svg>
           </div>
 
-          <!-- Dispositivo que se transforma en tiempo real -->
           <div class="morph-frame mode-desktop" id="morphFrame">
             <div class="morph-top">
               <span class="morph-notch"></span>
@@ -160,6 +163,37 @@
             <div class="morph-base"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Opción 3: Servicios Freelance -->
+    <section id="servicios" class="section container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="srv_eyebrow">Freelance</span>
+        <h2 data-i18n="srv_title">¿Qué puedo hacer por tu negocio?</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card tilt-card reveal" data-tilt>
+          <span class="service-tag" data-i18n="srv1_tag">Rápido &amp; directo</span>
+          <h3 data-i18n="srv1_title">Landing Page</h3>
+          <p data-i18n="srv1_desc">Una página clara y moderna para presentar tus servicios, responder dudas frecuentes y llevar clientes directo a tu WhatsApp.</p>
+          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
+        </article>
+
+        <article class="service-card tilt-card reveal" data-tilt>
+          <span class="service-tag" data-i18n="srv2_tag">Escalable</span>
+          <h3 data-i18n="srv2_title">Sitio Web / Catálogo</h3>
+          <p data-i18n="srv2_desc">Menús filtrables, galerías o páginas administrables en WordPress para que tu negocio muestre lo que vende de forma ordenada.</p>
+          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
+        </article>
+
+        <article class="service-card tilt-card reveal" data-tilt>
+          <span class="service-tag" data-i18n="srv3_tag">Mejoras</span>
+          <h3 data-i18n="srv3_title">Soporte &amp; Rediseño</h3>
+          <p data-i18n="srv3_desc">Si tu web se ve mal en el celular, carga lento o luce anticuada, la reorganizo para que funcione bien y se vea profesional.</p>
+          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
+        </article>
       </div>
     </section>
 
@@ -243,7 +277,6 @@
           </article>
         </div>
 
-        <!-- Controles del carrusel (solo visibles en móvil) -->
         <div class="carousel-controls" id="carouselControls" aria-label="Navegar tarjetas del perfil">
           <button type="button" class="carousel-btn" id="prevCard" aria-label="Anterior">←</button>
           <div class="carousel-dots" id="carouselDots"></div>
@@ -364,7 +397,7 @@
       </div>
     </section>
 
-    <!-- Proyectos seleccionados -->
+    <!-- Proyectos seleccionados con botón "¿Cómo lo hice?" (Opción 2) -->
     <section id="proyectos" class="section container">
       <div class="section-head reveal">
         <h2 data-i18n="projects_title">Proyectos seleccionados</h2>
@@ -381,7 +414,10 @@
               <h3 data-i18n="p1_title">Portafolio &amp; CV Interactivo</h3>
               <p data-i18n="p1_desc">Este mismo sitio: diseño editorial Mobile-First sin librerías pesadas, selector bilingüe ES/EN, paralaje, efecto typewriter y CV interactivo.</p>
             </div>
-            <a href="#inicio" class="text-link" data-i18n="project_link_self">Explorar esta página →</a>
+            <div class="project-actions">
+              <a href="#inicio" class="text-link" data-i18n="project_link_self">Explorar esta página →</a>
+              <button type="button" class="case-btn" data-case="portfolio" data-i18n="case_btn">¿Cómo lo hice?</button>
+            </div>
           </div>
         </article>
 
@@ -398,7 +434,10 @@
               <h3>Clínica Dental Aurora</h3>
               <p data-i18n="p2_desc">Sitio web ficticio para una clínica odontológica, con carrusel interactivo, contadores animados, acordeón de preguntas frecuentes, detalles con paralaje y formulario de citas.</p>
             </div>
-            <a href="landing-corporativa.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+            <div class="project-actions">
+              <a href="landing-corporativa.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+              <button type="button" class="case-btn" data-case="aurora" data-i18n="case_btn">¿Cómo lo hice?</button>
+            </div>
           </div>
         </article>
 
@@ -418,7 +457,10 @@
               <h3>Cheryl Café</h3>
               <p data-i18n="p3_desc">Web interactiva para cafetería artesanal ficticia con menú filtrable de 22 productos, carrito lateral, ID de cliente aleatorio, animación de celebración y factura descargable en PDF.</p>
             </div>
-            <a href="panel-gestion.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+            <div class="project-actions">
+              <a href="panel-gestion.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
+              <button type="button" class="case-btn" data-case="cheryl" data-i18n="case_btn">¿Cómo lo hice?</button>
+            </div>
           </div>
         </article>
       </div>
@@ -458,6 +500,30 @@
       <p id="skillModalDesc"></p>
       <p class="modal-use"><strong data-i18n="modal_use_label">Uso en proyectos:</strong> <span id="skillModalUse"></span></p>
       <button type="button" class="btn btn-primary" id="skillModalDone" data-i18n="modal_done">Entendido</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Caso de Estudio corto (Opción 2) -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
+    <div class="modal-box case-box" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+      <button type="button" class="modal-close" id="closeCaseModal" aria-label="Cerrar">&times;</button>
+      <span class="eyebrow" data-i18n="case_eyebrow">Caso de estudio</span>
+      <h3 id="caseModalTitle"></h3>
+
+      <div class="case-block">
+        <strong data-i18n="case_challenge_label">El reto</strong>
+        <p id="caseChallenge"></p>
+      </div>
+      <div class="case-block">
+        <strong data-i18n="case_solution_label">Qué resolví</strong>
+        <p id="caseSolution"></p>
+      </div>
+      <div class="case-block">
+        <strong data-i18n="case_stack_label">Qué usé</strong>
+        <div class="tag-list" id="caseStack"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="caseModalDone" data-i18n="modal_done">Entendido</button>
     </div>
   </div>
 
