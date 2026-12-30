@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Opción 4: Modo Café Nocturno (guarda preferencia en localStorage)
+  // Modo Café Nocturno (guarda preferencia en localStorage)
   function setTheme(dark) {
     document.body.classList.toggle('dark-mode', dark);
     if (themeIcon) themeIcon.textContent = dark ? '☀️' : '☕';
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     es: {
       nav_services: 'Servicios',
       nav_about: 'Enfoque',
-      nav_cv: 'CV',
+      nav_cv: 'Resumen',
       nav_projects: 'Proyectos',
       nav_contact: 'Contacto',
       hero_badge: 'San Francisco de Macorís, RD',
@@ -151,24 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
       b6_title: 'Soporte & Orden',
       b6_desc: 'Apoyo con herramientas digitales, resolución de problemas de software y organización clara de archivos y procesos.',
       cv_title: 'Resumen',
-      tab_exp: 'Experiencia',
       tab_edu: 'Formación',
       tab_skills: 'Habilidades',
-      exp1_title: 'Secretaria de Comunicaciones',
-      exp1_place: 'Cuerpo de Bomberos SFM (Voluntario)',
-      exp1_desc: 'Redacción oficial, gestión documental y comunicación interna y externa.',
-      exp2_time: 'Voluntariado',
-      exp2_title: 'Subencargada de Informática',
-      exp2_place: 'Cuerpo de Bomberos SFM (Voluntario)',
-      exp2_desc: 'Apoyo con herramientas digitales, organización de archivos y soporte básico en software.',
-      exp3_time: 'Idiomas',
-      exp3_title: 'Docente y Tutora de Inglés',
-      exp3_place: 'Domínico Americano / Independiente',
-      exp3_desc: 'Clases, tutorías personalizadas y traducción de textos con nivel C2.',
-      exp4_time: 'Pasantía',
-      exp4_title: 'Pasante de Informática',
-      exp4_place: 'Centro Médico Docente Siglo 21',
-      exp4_desc: 'Soporte operativo y manejo confidencial de registros digitales.',
       edu1_time: '3 años',
       edu1_title: 'Técnico en Programación',
       edu1_place: 'Desarrollo de Aplicaciones Informáticas',
@@ -182,7 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
       skills_hint: 'Haz clic en cualquier habilidad para ver qué hace.',
       sg1_title: 'Frontend & Web',
       sg2_title: 'Datos & Herramientas',
-      sg3_title: 'Comunicación & Idiomas',
+      sg3_title: 'Comunicación & Creatividad',
+      sk_storytelling: 'Storytelling',
+      sk_creativity: 'Creatividad',
+      sk_design: 'Diseño',
+      sk_uxui: 'UX/UI',
       sk_marketing: 'Marketing Digital',
       sk_writing: 'Redacción Institucional',
       sk_ip: 'Derechos de Autor',
@@ -212,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       nav_services: 'Services',
       nav_about: 'Focus',
-      nav_cv: 'Resume',
+      nav_cv: 'Summary',
       nav_projects: 'Projects',
       nav_contact: 'Contact',
       hero_badge: 'San Francisco de Macorís, DR',
@@ -255,24 +243,8 @@ document.addEventListener('DOMContentLoaded', () => {
       b6_title: 'Support & Order',
       b6_desc: 'Help with digital tools, basic software troubleshooting, and keeping files and workflows clearly organized.',
       cv_title: 'Summary',
-      tab_exp: 'Experience',
       tab_edu: 'Education',
       tab_skills: 'Skills',
-      exp1_title: 'Communications Secretary',
-      exp1_place: 'SFM Fire Department (Volunteer)',
-      exp1_desc: 'Official drafting, document management, and internal/external communications.',
-      exp2_time: 'Volunteer',
-      exp2_title: 'Deputy Head of IT',
-      exp2_place: 'SFM Fire Department (Volunteer)',
-      exp2_desc: 'Digital tools support, file organization, and basic software troubleshooting.',
-      exp3_time: 'Languages',
-      exp3_title: 'English Teacher & Tutor',
-      exp3_place: 'Domínico Americano / Independent',
-      exp3_desc: 'Classes, personalized tutoring, and C2-level text translation.',
-      exp4_time: 'Internship',
-      exp4_title: 'IT Intern',
-      exp4_place: 'Centro Médico Docente Siglo 21',
-      exp4_desc: 'Operational support and confidential handling of digital records.',
       edu1_time: '3 years',
       edu1_title: 'Programming Technician',
       edu1_place: 'Software Application Development',
@@ -286,7 +258,11 @@ document.addEventListener('DOMContentLoaded', () => {
       skills_hint: 'Click any skill to see what it does.',
       sg1_title: 'Frontend & Web',
       sg2_title: 'Data & Tools',
-      sg3_title: 'Communication & Languages',
+      sg3_title: 'Communication & Creativity',
+      sk_storytelling: 'Storytelling',
+      sk_creativity: 'Creativity',
+      sk_design: 'Design',
+      sk_uxui: 'UX/UI',
       sk_marketing: 'Digital Marketing',
       sk_writing: 'Institutional Writing',
       sk_ip: 'Copyright Law',
@@ -315,13 +291,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Opción 2: Datos de los Casos de Estudio cortos
+  // Casos de Estudio cortos
   const caseStudies = {
     es: {
       portfolio: {
         title: 'Portafolio & CV Interactivo',
         challenge: 'Mostrar mi perfil técnico, bilingüe y creativo sin que se sienta como una plantilla genérica ni obligar al usuario a leer bloques largos en el celular.',
-        solution: 'Implementé un selector ES/EN en vivo, un marco responsive interactivo, carrusel móvil para el perfil, pestañas para el CV y modo Café Nocturno guardado en localStorage.',
+        solution: 'Implementé un selector ES/EN en vivo, un marco responsive interactivo, carrusel móvil para el perfil, pestañas limpias y modo Café Nocturno guardado en localStorage.',
         stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Git & Vercel']
       },
       aurora: {
@@ -341,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
       portfolio: {
         title: 'Interactive Portfolio & CV',
         challenge: 'Showcasing my technical, bilingual, and creative profile without feeling like a generic template or forcing long scrolling on mobile.',
-        solution: 'Built a live ES/EN switcher, an interactive morphing responsive preview, mobile carousel for profile cards, tabbed resume, and persistent Dark Café mode.',
+        solution: 'Built a live ES/EN switcher, an interactive morphing responsive preview, mobile carousel for profile cards, clean tabs, and persistent Dark Café mode.',
         stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Git & Vercel']
       },
       aurora: {
@@ -371,11 +347,15 @@ document.addEventListener('DOMContentLoaded', () => {
       'GitHub': { category: 'Datos & Herramientas', desc: 'Plataforma en la nube para alojar y compartir proyectos con Git.', use: 'Respaldo, revisión de código y despliegues.' },
       'VS Code': { category: 'Datos & Herramientas', desc: 'Editor de código rápido y extensible.', use: 'Escribir y depurar proyectos con orden.' },
       'DevTools': { category: 'Datos & Herramientas', desc: 'Herramientas del navegador para inspeccionar código y diseño.', use: 'Corregir fallos visuales y probar tamaños móviles.' },
-      'Marketing Digital': { category: 'Comunicación & Idiomas', desc: 'Estrategias para posicionar una marca en internet.', use: 'Alinear cada sección web con la audiencia.' },
-      'Redacción Institucional': { category: 'Comunicación & Idiomas', desc: 'Escritura clara y profesional en nombre de una organización.', use: 'Textos web, correos y comunicados confiables.' },
-      'Derechos de Autor': { category: 'Comunicación & Idiomas', desc: 'Protección legal de obras, marcas y recursos digitales.', use: 'Usar licencias e imágenes sin riesgos legales.' },
-      'Inglés C2': { category: 'Comunicación & Idiomas', desc: 'Dominio completo del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
-      'Atención al detalle': { category: 'Comunicación & Idiomas', desc: 'Revisión minuciosa de diseño, ortografía y funcionamiento.', use: 'Entregar sitios pulidos sin fallos visibles.' }
+      'Storytelling': { category: 'Comunicación & Creatividad', desc: 'Capacidad de contar una historia clara y cercana para conectar con las personas.', use: 'Textos web y secciones que guían al visitante con sentido.' },
+      'Creatividad': { category: 'Comunicación & Creatividad', desc: 'Búsqueda de ideas frescas y soluciones visuales distintas para cada marca.', use: 'Detalles interactivos como el modo Café Nocturno y el marco responsive.' },
+      'Diseño': { category: 'Comunicación & Creatividad', desc: 'Manejo de color, tipografía, espaciado y jerarquía visual.', use: 'Lograr páginas limpias, coherentes y agradables a la vista.' },
+      'UX/UI': { category: 'Comunicación & Creatividad', desc: 'Diseño de la experiencia e interfaz para que navegar sea fácil e intuitivo.', use: 'Botones claros, flujos simples y lectura cómoda en móvil.' },
+      'Marketing Digital': { category: 'Comunicación & Creatividad', desc: 'Estrategias para posicionar una marca en internet.', use: 'Alinear cada sección web con la audiencia.' },
+      'Redacción Institucional': { category: 'Comunicación & Creatividad', desc: 'Escritura clara y profesional en nombre de una organización.', use: 'Textos web, correos y comunicados confiables.' },
+      'Derechos de Autor': { category: 'Comunicación & Creatividad', desc: 'Protección legal de obras, marcas y recursos digitales.', use: 'Usar licencias e imágenes sin riesgos legales.' },
+      'Inglés C2': { category: 'Comunicación & Creatividad', desc: 'Dominio completo del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
+      'Atención al detalle': { category: 'Comunicación & Creatividad', desc: 'Revisión minuciosa de diseño, ortografía y funcionamiento.', use: 'Entregar sitios pulidos sin fallos visibles.' }
     },
     en: {
       'HTML5': { category: 'Frontend & Web', title: 'HTML5', desc: 'Semantic structure of a webpage: headings, text, images, and links.', use: 'Organizing content clearly for users and SEO.' },
@@ -388,11 +368,15 @@ document.addEventListener('DOMContentLoaded', () => {
       'GitHub': { category: 'Data & Tools', title: 'GitHub', desc: 'Cloud platform for hosting and sharing Git repositories.', use: 'Backups, code review, and deployments.' },
       'VS Code': { category: 'Data & Tools', title: 'VS Code', desc: 'Fast, extensible code editor.', use: 'Writing and debugging projects cleanly.' },
       'DevTools': { category: 'Data & Tools', title: 'DevTools', desc: 'Browser tools to inspect live code and layout.', use: 'Fixing visual bugs and testing mobile sizes.' },
-      'Marketing Digital': { category: 'Communication & Languages', title: 'Digital Marketing', desc: 'Strategies to position a brand online.', use: 'Aligning each web section with the target audience.' },
-      'Redacción Institucional': { category: 'Communication & Languages', title: 'Institutional Writing', desc: 'Clear, professional copy on behalf of an organization.', use: 'Trustworthy web copy, emails, and statements.' },
-      'Derechos de Autor': { category: 'Communication & Languages', title: 'Copyright Law', desc: 'Legal protection for creative works, brands, and digital assets.', use: 'Using licenses and imagery without legal risk.' },
-      'Inglés C2': { category: 'Communication & Languages', title: 'C2 English', desc: 'Full mastery of the English language.', use: 'Official docs, translation, and global teams.' },
-      'Atención al detalle': { category: 'Communication & Languages', title: 'Attention to detail', desc: 'Careful review of layout, spelling, and functionality.', use: 'Delivering polished sites with no rough edges.' }
+      'Storytelling': { category: 'Communication & Creativity', title: 'Storytelling', desc: 'Crafting clear, relatable narratives that connect with visitors.', use: 'Structuring web copy so each section flows naturally.' },
+      'Creatividad': { category: 'Communication & Creativity', title: 'Creativity', desc: 'Bringing fresh ideas and distinct visual touches to each project.', use: 'Interactive details like Dark Café mode and the morphing preview.' },
+      'Diseño': { category: 'Communication & Creativity', title: 'Design', desc: 'Balancing color, typography, spacing, and visual hierarchy.', use: 'Clean, cohesive layouts that look intentional.' },
+      'UX/UI': { category: 'Communication & Creativity', title: 'UX/UI', desc: 'Designing intuitive user experiences and clear interfaces.', use: 'Obvious buttons, simple flows, and easy mobile reading.' },
+      'Marketing Digital': { category: 'Communication & Creativity', title: 'Digital Marketing', desc: 'Strategies to position a brand online.', use: 'Aligning each web section with the target audience.' },
+      'Redacción Institucional': { category: 'Communication & Creativity', title: 'Institutional Writing', desc: 'Clear, professional copy on behalf of an organization.', use: 'Trustworthy web copy, emails, and statements.' },
+      'Derechos de Autor': { category: 'Communication & Creativity', title: 'Copyright Law', desc: 'Legal protection for creative works, brands, and digital assets.', use: 'Using licenses and imagery without legal risk.' },
+      'Inglés C2': { category: 'Communication & Creativity', title: 'C2 English', desc: 'Full mastery of the English language.', use: 'Official docs, translation, and global teams.' },
+      'Atención al detalle': { category: 'Communication & Creativity', title: 'Attention to detail', desc: 'Careful review of layout, spelling, and functionality.', use: 'Delivering polished sites with no rough edges.' }
     }
   };
 
@@ -529,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tickType();
   }
 
-  // Pestañas del CV
+  // Pestañas del Resumen
   const tabButtons = document.querySelectorAll('.tab-btn');
   const tabPanels = document.querySelectorAll('.tab-panel');
   tabButtons.forEach(btn => {
@@ -613,7 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('skillModalDone')) document.getElementById('skillModalDone').addEventListener('click', closeSkillModal);
   if (skillModal) skillModal.addEventListener('click', e => { if (e.target === skillModal) closeSkillModal(); });
 
-  // Opción 2: Modal de Caso de Estudio
+  // Modal de Caso de Estudio
   const caseModal = document.getElementById('caseModal');
   const caseModalTitle = document.getElementById('caseModalTitle');
   const caseChallenge = document.getElementById('caseChallenge');
