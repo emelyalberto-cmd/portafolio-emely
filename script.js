@@ -84,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Traducciones completas
   const translations = {
     es: {
+      nav_responsive: 'Responsive',
       nav_about: 'Enfoque',
       nav_cv: 'CV',
       nav_projects: 'Proyectos',
@@ -93,6 +94,15 @@ document.addEventListener('DOMContentLoaded', () => {
       hero_cta_projects: 'Ver proyectos',
       hero_cta_contact: 'Hablemos',
       json_file: 'perfil.json',
+      resp_eyebrow: 'Pruébalo en vivo',
+      resp_title: 'Una sola web, <span class="italic-accent">todas</span> tus pantallas.',
+      resp_desc: 'Toca cada opción o ábrelo desde tu compu, tablet o celular: todo se reorganiza solo para que se lea cómodo donde sea.',
+      resp_laptop: 'En tu compu',
+      resp_tablet: 'En tablet',
+      resp_phone: 'Y en el cel',
+      resp_hint_desktop: 'Vista panorámica • 3 columnas',
+      resp_hint_tablet: 'Vista intermedia • 2 columnas',
+      resp_hint_mobile: 'Vista móvil • 1 columna cómoda',
       about_title: 'Enfoque',
       b1_title: 'Desarrollo Web',
       b1_desc: 'Sitios responsivos en HTML, CSS, JS, React o WordPress, con control de versiones en Git y bases de datos SQL.',
@@ -161,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_done: 'Entendido'
     },
     en: {
+      nav_responsive: 'Responsive',
       nav_about: 'Focus',
       nav_cv: 'Resume',
       nav_projects: 'Projects',
@@ -170,6 +181,15 @@ document.addEventListener('DOMContentLoaded', () => {
       hero_cta_projects: 'View projects',
       hero_cta_contact: "Let's talk",
       json_file: 'profile.json',
+      resp_eyebrow: 'Try it live',
+      resp_title: 'One website, <span class="italic-accent">every</span> screen.',
+      resp_desc: 'Tap each option or open it on desktop, tablet, or mobile—everything rearranges itself so it reads comfortably anywhere.',
+      resp_laptop: 'On desktop',
+      resp_tablet: 'On tablet',
+      resp_phone: 'And on mobile',
+      resp_hint_desktop: 'Widescreen view • 3 columns',
+      resp_hint_tablet: 'Tablet view • 2 columns',
+      resp_hint_mobile: 'Mobile view • 1 clean column',
       about_title: 'Focus',
       b1_title: 'Web Dev',
       b1_desc: 'Responsive sites in HTML, CSS, JS, React, or WordPress, using Git version control and SQL databases.',
@@ -254,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Marketing Digital': { category: 'Comunicación & Idiomas', desc: 'Estrategias para posicionar una marca en internet.', use: 'Alinear cada sección web con la audiencia.' },
       'Redacción Institucional': { category: 'Comunicación & Idiomas', desc: 'Escritura clara y profesional en nombre de una organización.', use: 'Textos web, correos y comunicados confiables.' },
       'Derechos de Autor': { category: 'Comunicación & Idiomas', desc: 'Protección legal de obras, marcas y recursos digitales.', use: 'Usar licencias e imágenes sin riesgos legales.' },
-      'Inglés C2': { category: 'Comunicación & Idiomas', desc: 'Dominio del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
+      'Inglés C2': { category: 'Comunicación & Idiomas', desc: 'Dominio completo del idioma inglés.', use: 'Documentación oficial, traducción y equipos globales.' },
       'Atención al detalle': { category: 'Comunicación & Idiomas', desc: 'Revisión minuciosa de diseño, ortografía y funcionamiento.', use: 'Entregar sitios pulidos sin fallos visibles.' }
     },
     en: {
@@ -277,8 +297,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentLang = 'es';
+  let currentMode = 'desktop';
   const langToggle = document.getElementById('langToggle');
   const langSpans = langToggle ? langToggle.querySelectorAll('span[data-lang]') : [];
+  const morphFrame = document.getElementById('morphFrame');
+  const respHint = document.getElementById('respHint');
+  const switchBtns = document.querySelectorAll('.switch-btn');
+
+  function updateRespHint() {
+    if (!respHint) return;
+    const key = `resp_hint_${currentMode}`;
+    respHint.textContent = translations[currentLang][key] || '';
+  }
 
   function applyLanguage(lang) {
     currentLang = lang;
@@ -297,6 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dict[key]) el.innerHTML = dict[key];
     });
     langSpans.forEach(s => s.classList.toggle('active', s.dataset.lang === lang));
+    updateRespHint();
   }
 
   applyLanguage('es');
@@ -304,6 +335,24 @@ document.addEventListener('DOMContentLoaded', () => {
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    });
+  }
+
+  // Selector interactivo de dispositivo (morphing)
+  if (morphFrame && switchBtns.length) {
+    switchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        switchBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        morphFrame.classList.remove('mode-desktop', 'mode-tablet', 'mode-mobile');
+        morphFrame.classList.add(`mode-${currentMode}`);
+        updateRespHint();
+      });
     });
   }
 

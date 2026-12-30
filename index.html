@@ -49,6 +49,7 @@
       </div>
 
       <ul class="nav-links" id="navLinks">
+        <li><a href="#responsive" class="nav-link" data-i18n="nav_responsive">Responsive</a></li>
         <li><a href="#sobre-mi" class="nav-link" data-i18n="nav_about">Enfoque</a></li>
         <li><a href="#cv" class="nav-link" data-i18n="nav_cv">CV</a></li>
         <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
@@ -58,12 +59,12 @@
   </header>
 
   <main id="inicio">
-    <!-- Hero flt -->
+    <!-- Hero -->
     <section class="hero container">
       <div class="hero-content reveal">
         <span class="badge" data-i18n="hero_badge">San Francisco de Macorís, RD</span>
         <h1 class="hero-title" data-i18n-html="hero_title">
-          Código limpio con alma <span class="italic-accent">creativaaaa</span>.
+          Código limpio con alma <span class="italic-accent">creativa</span>.
         </h1>
         <p class="role-line">
           <span class="prompt">&gt;</span>
@@ -99,6 +100,68 @@
         <span aria-hidden="true">HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing • Inglés C2 • Propiedad Intelectual • </span>
       </div>
     </div>
+
+    <!-- Sección Responsive interactiva (justo arriba para que destaque) -->
+    <section id="responsive" class="section container">
+      <div class="resp-card reveal">
+        <div class="resp-copy">
+          <span class="eyebrow" data-i18n="resp_eyebrow">Pruébalo en vivo</span>
+          <h2 data-i18n-html="resp_title">Una sola web, <span class="italic-accent">todas</span> tus pantallas.</h2>
+          <p data-i18n="resp_desc">Toca cada opción o ábrelo desde tu compu, tablet o celular: todo se reorganiza solo para que se lea cómodo donde sea.</p>
+
+          <div class="device-switcher" role="tablist" aria-label="Cambiar vista de dispositivo">
+            <button type="button" class="switch-btn active" data-mode="desktop" role="tab" aria-selected="true">
+              <span class="switch-icon" aria-hidden="true">💻</span>
+              <span data-i18n="resp_laptop">En tu compu</span>
+            </button>
+            <button type="button" class="switch-btn" data-mode="tablet" role="tab" aria-selected="false">
+              <span class="switch-icon" aria-hidden="true">📱</span>
+              <span data-i18n="resp_tablet">En tablet</span>
+            </button>
+            <button type="button" class="switch-btn" data-mode="mobile" role="tab" aria-selected="false">
+              <span class="switch-icon" aria-hidden="true">📲</span>
+              <span data-i18n="resp_phone">Y en el cel</span>
+            </button>
+          </div>
+          <p class="resp-hint" id="respHint" data-i18n="resp_hint_desktop">Vista panorámica • 3 columnas</p>
+        </div>
+
+        <div class="resp-stage" aria-live="polite">
+          <div class="live-arrow" aria-hidden="true">
+            <svg viewBox="0 0 80 40" fill="none">
+              <path d="M4 34C22 10 50 8 74 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <path d="M66 13l8 7-10 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Dispositivo que se transforma en tiempo real -->
+          <div class="morph-frame mode-desktop" id="morphFrame">
+            <div class="morph-top">
+              <span class="morph-notch"></span>
+              <div class="morph-dots"><i></i><i></i><i></i></div>
+              <span class="morph-url">&lt;Emely/&gt;</span>
+            </div>
+            <div class="morph-viewport">
+              <div class="morph-content">
+                <div class="m-hero">
+                  <span class="m-pill"></span>
+                  <div class="m-h1"></div>
+                  <div class="m-h1 short"></div>
+                  <div class="m-cta"></div>
+                </div>
+                <div class="m-grid">
+                  <div class="m-box b-a"></div>
+                  <div class="m-box b-b"></div>
+                  <div class="m-box b-c"></div>
+                </div>
+                <div class="m-strip"></div>
+              </div>
+            </div>
+            <div class="morph-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Perfil (Carrusel en móvil, grid 3x2 en escritorio) -->
     <section id="sobre-mi" class="section container">
@@ -180,7 +243,7 @@
           </article>
         </div>
 
-        <!-- Controles del carrusel (solo visibles en cllrs) -->
+        <!-- Controles del carrusel (solo visibles en móvil) -->
         <div class="carousel-controls" id="carouselControls" aria-label="Navegar tarjetas del perfil">
           <button type="button" class="carousel-btn" id="prevCard" aria-label="Anterior">←</button>
           <div class="carousel-dots" id="carouselDots"></div>
@@ -189,7 +252,7 @@
       </div>
     </section>
 
-    <!-- CV-->
+    <!-- CV Interactivo -->
     <section id="cv" class="section container">
       <div class="section-head reveal">
         <h2 data-i18n="cv_title">Resumen</h2>
@@ -221,7 +284,7 @@
             <article class="timeline-item">
               <span class="time-label" data-i18n="exp3_time">Idiomas</span>
               <h3 data-i18n="exp3_title">Docente y Tutora de Inglés</h3>
-              <p class="place" data-i18n="exp3_place">Domínico Americano </p>
+              <p class="place" data-i18n="exp3_place">Domínico Americano / Independiente</p>
               <p data-i18n="exp3_desc">Clases, tutorías personalizadas y traducción de textos con nivel C2.</p>
             </article>
 
@@ -262,7 +325,7 @@
         <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
           <p class="skills-hint">
             <span class="hint-dot" aria-hidden="true"></span>
-            <span data-i18n="skills_hint">Haz clic en cualquier habilidad para ver qué hace. </span>
+            <span data-i18n="skills_hint">Haz clic en cualquier habilidad para ver qué hace.</span>
           </p>
 
           <div class="skills-grid">
@@ -386,7 +449,7 @@
     </div>
   </footer>
 
-  <!-- las skills-->
+  <!-- Pop-up explicativo de habilidades -->
   <div class="modal-backdrop" id="skillModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
       <button type="button" class="modal-close" id="closeSkillModal" aria-label="Cerrar">&times;</button>
