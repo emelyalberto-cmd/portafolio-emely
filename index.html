@@ -3,498 +3,428 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emely Alberto | Desarrolladora Web</title>
-  <meta name="description" content="Portafolio y CV interactivo de Emely Esther Alberto Castro — Desarrolladora Web Frontend en San Francisco de Macorís.">
+  <title>.LY — Emely Alberto | Portafolio</title>
+  <meta name="description" content="Portafolio editorial de Emely Alberto (.LY) — Diseño & Desarrollo Web.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="splash-active" data-theme="burgundy">
+
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-bg-img" style="background-image: url('img/granada-hero.jpeg');"></div>
+    <div class="splash-logo-wrap">
+      <div class="splash-mark">.LY</div>
+      <div class="splash-name">Emely <span>Alberto</span></div>
+      <div class="splash-line"></div>
+    </div>
+  </div>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Fondo dinámico: resplandor del cursor, orbes animados, cuadrícula y símbolos -->
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <div class="bg-orbs" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="orb orb-3"></span>
-  </div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="floating-layer" aria-hidden="true">
-    <span class="float-symbol s1" data-speed="0.14">&lt;/&gt;</span>
-    <span class="float-symbol s2" data-speed="-0.18">{ }</span>
-    <span class="float-symbol s3" data-speed="0.22">*</span>
-    <span class="float-symbol s4" data-speed="-0.12">//</span>
-    <span class="float-symbol s5" data-speed="0.19">( )</span>
-    <span class="float-symbol s6" data-speed="-0.16">;</span>
-  </div>
-
-  <header class="site-header" id="header">
-    <nav class="nav container" aria-label="Navegación principal">
-      <a href="#inicio" class="logo">.LY</a>
-
-      <div class="nav-right">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo Café Nocturno" title="Modo Café Nocturno">
-          <span class="theme-icon" id="themeIcon" aria-hidden="true">☕</span>
-        </button>
-
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
-          <span class="active" data-lang="es">ES</span>
-          <span class="sep">|</span>
-          <span data-lang="en">EN</span>
-        </button>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-          <span></span>
-          <span></span>
-        </button>
+  <!-- Header flotante en cápsula orgánica -->
+  <header class="floating-header" id="header">
+    <nav class="nav-pill" aria-label="Navegación principal">
+      <a href="#inicio" class="logo-mark">.LY</a>
+      <div class="nav-links">
+        <a href="#obras" data-i18n="nav_work">Obras</a>
+        <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#proceso" data-i18n="nav_process">Proceso</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
       </div>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#servicios" class="nav-link" data-i18n="nav_services">Servicios</a></li>
-        <li><a href="#sobre-mi" class="nav-link" data-i18n="nav_about">Enfoque</a></li>
-        <li><a href="#cv" class="nav-link" data-i18n="nav_cv">Resumen</a></li>
-        <li><a href="#proyectos" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
-        <li><a href="#contacto" class="btn btn-primary btn-sm magnetic" data-i18n="nav_contact">Contacto</a></li>
-      </ul>
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
+        <span class="active" data-lang="es">ES</span> / <span data-lang="en">EN</span>
+      </button>
     </nav>
   </header>
 
   <main id="inicio">
-    <!-- Hero -->
-    <section class="hero container">
-      <div class="hero-content reveal">
-        <span class="badge" data-i18n="hero_badge">San Francisco de Macorís, RD</span>
-        <h1 class="hero-title" data-i18n-html="hero_title">
-          Código limpio con alma <span class="italic-accent">creativa</span>.
-        </h1>
-        <p class="role-line">
-          <span class="prompt">&gt;</span>
-          <span class="name-tag">Emely Alberto</span>
-          <span class="slash">//</span>
-          <span id="typewriter" aria-live="polite"></span><span class="cursor" aria-hidden="true">|</span>
-        </p>
-        <div class="hero-actions">
-          <a href="#proyectos" class="btn btn-primary btn-liquid magnetic" data-i18n="hero_cta_projects">Ver proyectos</a>
-          <a href="#contacto" class="btn btn-outline magnetic" data-i18n="hero_cta_contact">Hablemos</a>
-        </div>
-      </div>
+    <!-- SECCIÓN 1: HERO CENTRADO SIN IMAGEN CENTRAL (Borgoña Profundo) -->
+    <section class="section-band hero-band" data-section-theme="burgundy">
+      <!-- 4 granadas alrededor interactivas al hover/clic y scroll -->
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-hero-1 interactive-pom" data-dx="-40" data-dy="60" data-rot="38" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-hero-2 interactive-pom" data-dx="45" data-dy="50" data-rot="-32" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-hero-3 interactive-pom" data-dx="-35" data-dy="-45" data-rot="50" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-hero-4 interactive-pom" data-dx="30" data-dy="-40" data-rot="-44" aria-hidden="true">
 
-      <div class="hero-visual reveal">
-        <div class="code-card tilt-card" data-tilt>
-          <div class="code-top">
-            <span class="dot-ui"></span>
-            <span class="dot-ui"></span>
-            <span class="dot-ui"></span>
-            <span class="file-name" data-i18n="json_file">perfil.json</span>
+      <div class="container hero-centered">
+        <div class="hero-text scroll-reveal">
+          <span class="boho-eyebrow">✦ <span data-i18n="hero_badge">San Francisco de Macorís, RD</span></span>
+          <h1 class="hero-title" data-i18n-html="hero_title">
+            Diseño web con<br>
+            <em>intención</em> &amp; <em>profundidad.</em>
+          </h1>
+          <p class="hero-bio" data-i18n="hero_bio">
+            Diseño y desarrollo sitios web con identidad propia. Del concepto al código, pensados para destacar en cualquier pantalla.
+          </p>
+          <div class="hero-actions">
+            <a href="#obras" class="btn-organic btn-cream magnetic" data-i18n="hero_cta">Explorar obras</a>
+            <a href="https://wa.me/18297029777?text=%C2%A1Hola%20Emely!%20Vengo%20de%20tu%20portafolio%20(.LY)%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20web." target="_blank" rel="noopener noreferrer" class="btn-link-gold" data-i18n="hero_cta_2">Iniciar proyecto →</a>
           </div>
-          <pre><code id="jsonCode"></code></pre>
+          <div class="hero-signature-center">
+            <span class="sig-script">Emely Alberto</span>
+            <span class="mono-tiny">UI/UX &amp; WEB DEVELOPER</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Cinta infinita continua -->
-    <div class="marquee" aria-label="Tecnologías y habilidades">
+    <!-- Cinta infinita (Marquee) editorial -->
+    <div class="marquee" aria-label="Especialidades">
       <div class="marquee-track">
-        <span>HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing • Inglés C2 • Storytelling • UX/UI • </span>
-        <span aria-hidden="true">HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing • Inglés C2 • Storytelling • UX/UI • </span>
-        <span aria-hidden="true">HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing • Inglés C2 • Storytelling • UX/UI • </span>
-        <span aria-hidden="true">HTML5 • CSS3 • JavaScript • React • WordPress • Git • SQL • Marketing • Inglés C2 • Storytelling • UX/UI • </span>
+        <span>Desarrollo Web <i class="m-star">✦</i> UX/UI <i class="m-star">✦</i> Storytelling <i class="m-star">✦</i> Diseño Responsive <i class="m-star">✦</i> WordPress <i class="m-star">✦</i> Inglés C2 <i class="m-star">✦</i> </span>
+        <span aria-hidden="true">Desarrollo Web <i class="m-star">✦</i> UX/UI <i class="m-star">✦</i> Storytelling <i class="m-star">✦</i> Diseño Responsive <i class="m-star">✦</i> WordPress <i class="m-star">✦</i> Inglés C2 <i class="m-star">✦</i> </span>
+        <span aria-hidden="true">Desarrollo Web <i class="m-star">✦</i> UX/UI <i class="m-star">✦</i> Storytelling <i class="m-star">✦</i> Diseño Responsive <i class="m-star">✦</i> WordPress <i class="m-star">✦</i> Inglés C2 <i class="m-star">✦</i> </span>
       </div>
     </div>
 
-    <!-- Sección Responsive interactiva -->
-    <section id="responsive" class="section container">
-      <div class="resp-card reveal">
-        <div class="resp-copy">
-          <span class="eyebrow" data-i18n="resp_eyebrow">Pruébalo en vivo</span>
-          <h2 data-i18n-html="resp_title">Una sola web, <span class="italic-accent">todas</span> tus pantallas.</h2>
-          <p data-i18n="resp_desc">Toca cada opción o ábrelo desde tu compu, tablet o celular: todo se reorganiza solo para que se lea cómodo donde sea.</p>
+    <!-- SECCIÓN 2: OBRAS / PROYECTOS (Verde Oliva) -->
+    <section id="obras" class="section-band olive-band" data-section-theme="olive">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-obras-l interactive-pom" data-dx="50" data-dy="60" data-rot="-35" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-obras-r interactive-pom" data-dx="-45" data-dy="-50" data-rot="42" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-obras-t interactive-pom" data-dx="-30" data-dy="35" data-rot="28" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-obras-b interactive-pom" data-dx="38" data-dy="-30" data-rot="-48" aria-hidden="true">
 
-          <div class="device-switcher" role="tablist" aria-label="Cambiar vista de dispositivo">
-            <button type="button" class="switch-btn active" data-mode="desktop" role="tab" aria-selected="true">
-              <span class="switch-icon" aria-hidden="true">💻</span>
-              <span data-i18n="resp_laptop">En tu compu</span>
-            </button>
-            <button type="button" class="switch-btn" data-mode="tablet" role="tab" aria-selected="false">
-              <span class="switch-icon" aria-hidden="true">📱</span>
-              <span data-i18n="resp_tablet">En tablet</span>
-            </button>
-            <button type="button" class="switch-btn" data-mode="mobile" role="tab" aria-selected="false">
-              <span class="switch-icon" aria-hidden="true">📲</span>
-              <span data-i18n="resp_phone">Y en el cel</span>
-            </button>
-          </div>
-          <p class="resp-hint" id="respHint" data-i18n="resp_hint_desktop">Vista panorámica • 3 columnas</p>
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="boho-eyebrow">✦ <span data-i18n="proj_label">Selección de obras</span></span>
+          <h2 class="section-title" data-i18n-html="proj_title">Proyectos <em>destacados</em></h2>
+          <p class="swipe-hint" data-i18n="swipe_hint">Desliza para explorar →</p>
         </div>
 
-        <div class="resp-stage" aria-live="polite">
-          <div class="live-arrow" aria-hidden="true">
-            <svg viewBox="0 0 80 40" fill="none">
-              <path d="M4 34C22 10 50 8 74 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 5"/>
-              <path d="M66 13l8 7-10 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <div class="morph-frame mode-desktop" id="morphFrame">
-            <div class="morph-top">
-              <span class="morph-notch"></span>
-              <div class="morph-dots"><i></i><i></i><i></i></div>
-              <span class="morph-url">.LY</span>
+        <div class="projects-arch-grid" id="projectsTrack">
+          <!-- Proyecto 01: Cheryl Café -->
+          <article class="arch-card scroll-reveal">
+            <div class="card-arch-visual bg-cheryl">
+              <img src="img/cheryl-cafe.jpg" alt="Cheryl Café" class="card-bg-img">
+              <span class="arch-number">I</span>
+              <div class="arch-visual-text">Cheryl<br><em>Café</em></div>
             </div>
-            <div class="morph-viewport">
-              <div class="morph-content">
-                <div class="m-hero">
-                  <span class="m-pill"></span>
-                  <div class="m-h1"></div>
-                  <div class="m-h1 short"></div>
-                  <div class="m-cta"></div>
-                </div>
-                <div class="m-grid">
-                  <div class="m-box b-a"></div>
-                  <div class="m-box b-b"></div>
-                  <div class="m-box b-c"></div>
-                </div>
-                <div class="m-strip"></div>
-              </div>
-            </div>
-            <div class="morph-base"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servicios Freelance -->
-    <section id="servicios" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="srv_eyebrow">Freelance</span>
-        <h2 data-i18n="srv_title">¿Qué puedo hacer por tu negocio?</h2>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-card tilt-card reveal" data-tilt>
-          <span class="service-tag" data-i18n="srv1_tag">Rápido &amp; directo</span>
-          <h3 data-i18n="srv1_title">Landing Page</h3>
-          <p data-i18n="srv1_desc">Una página clara y moderna para presentar tus servicios, responder dudas frecuentes y llevar clientes directo a tu WhatsApp.</p>
-          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
-        </article>
-
-        <article class="service-card tilt-card reveal" data-tilt>
-          <span class="service-tag" data-i18n="srv2_tag">Escalable</span>
-          <h3 data-i18n="srv2_title">Sitio Web / Catálogo</h3>
-          <p data-i18n="srv2_desc">Menús filtrables, galerías o páginas administrables en WordPress para que tu negocio muestre lo que vende de forma ordenada.</p>
-          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
-        </article>
-
-        <article class="service-card tilt-card reveal" data-tilt>
-          <span class="service-tag" data-i18n="srv3_tag">Mejoras</span>
-          <h3 data-i18n="srv3_title">Soporte &amp; Rediseño</h3>
-          <p data-i18n="srv3_desc">Si tu web se ve mal en el celular, carga lento o luce anticuada, la reorganizo para que funcione bien y se vea profesional.</p>
-          <a href="#contacto" class="service-link" data-i18n="srv_cta">Cotizar idea →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Perfil (Carrusel en móvil, grid 3x2 en escritorio) -->
-    <section id="sobre-mi" class="section container">
-      <div class="section-head reveal">
-        <h2 data-i18n="about_title">Enfoque</h2>
-      </div>
-
-      <div class="bento-wrapper">
-        <div class="bento-grid" id="profileCarousel">
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">01</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </div>
-            <h3 data-i18n="b1_title">Desarrollo Web</h3>
-            <p data-i18n="b1_desc">Sitios responsivos en HTML, CSS, JS, React o WordPress, con control de versiones en Git y bases de datos SQL.</p>
-          </article>
-
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">02</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="b2_title">Inglés C2</h3>
-            <p data-i18n="b2_desc">Fluidez total como traductora, docente y tutora. Ideal para entornos bilingües y documentación técnica.</p>
-          </article>
-
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">03</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="b3_title">Marketing</h3>
-            <p data-i18n="b3_desc">Enfoque comercial para que cada sección comunique bien la identidad y los objetivos de la marca.</p>
-          </article>
-
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">04</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <h3 data-i18n="b4_title">Criterio Visual</h3>
-            <p data-i18n="b4_desc">Buen ojo para la tipografía, el espacio y el orden visual. Sigo aprendiendo cada día para que todo se vea limpio en cualquier pantalla.</p>
-          </article>
-
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">05</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h3 data-i18n="b5_title">Ética Digital</h3>
-            <p data-i18n="b5_desc">Base en Propiedad Intelectual (ONDA) para usar licencias, imágenes y recursos respetando la normativa.</p>
-          </article>
-
-          <article class="bento-card tilt-card reveal" data-tilt>
-            <span class="card-num" aria-hidden="true">06</span>
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-            </div>
-            <h3 data-i18n="b6_title">Soporte &amp; Orden</h3>
-            <p data-i18n="b6_desc">Apoyo con herramientas digitales, resolución de problemas de software y organización clara de archivos y procesos.</p>
-          </article>
-        </div>
-
-        <div class="carousel-controls" id="carouselControls" aria-label="Navegar tarjetas del perfil">
-          <button type="button" class="carousel-btn" id="prevCard" aria-label="Anterior">←</button>
-          <div class="carousel-dots" id="carouselDots"></div>
-          <button type="button" class="carousel-btn" id="nextCard" aria-label="Siguiente">→</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumen Interactivo (sin Experiencia, solo Formación y Habilidades) -->
-    <section id="cv" class="section container">
-      <div class="section-head reveal">
-        <h2 data-i18n="cv_title">Resumen</h2>
-      </div>
-
-      <div class="tabs-bar reveal" role="tablist" aria-label="Secciones del resumen">
-        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-edu" id="tab-edu" data-i18n="tab_edu">Formación</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-i18n="tab_skills">Habilidades</button>
-      </div>
-
-      <div class="tab-panels reveal">
-        <div class="tab-panel active" id="panel-edu" role="tabpanel" aria-labelledby="tab-edu">
-          <div class="edu-grid">
-            <article class="edu-card">
-              <span class="time-label" data-i18n="edu1_time">3 años</span>
-              <h3 data-i18n="edu1_title">Técnico en Programación</h3>
-              <p class="place" data-i18n="edu1_place">Desarrollo de Aplicaciones Informáticas</p>
-              <p data-i18n="edu1_desc">Web, multimedia y bases de datos (SQL).</p>
-            </article>
-
-            <article class="edu-card">
-              <span class="time-label">INFOTEP</span>
-              <h3 data-i18n="edu2_title">Técnico en Marketing</h3>
-              <p class="place" data-i18n="edu2_place">Estrategia Comercial</p>
-              <p data-i18n="edu2_desc">Posicionamiento y comunicación de marca.</p>
-            </article>
-
-            <article class="edu-card">
-              <span class="time-label">ONDA</span>
-              <h3 data-i18n="edu3_title">Propiedad Intelectual</h3>
-              <p class="place" data-i18n="edu3_place">Derechos de Autor</p>
-              <p data-i18n="edu3_desc">Manejo legal de marcas, licencias y contenido.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
-          <p class="skills-hint">
-            <span class="hint-dot" aria-hidden="true"></span>
-            <span data-i18n="skills_hint">Haz clic en cualquier habilidad para ver qué hace.</span>
-          </p>
-
-          <div class="skills-grid">
-            <div class="skill-group">
-              <h3 data-i18n="sg1_title">Frontend &amp; Web</h3>
-              <div class="tag-list">
-                <button type="button" class="tag skill-btn" data-skill="HTML5">HTML5</button>
-                <button type="button" class="tag skill-btn" data-skill="CSS3 / Responsive">CSS3 / Responsive</button>
-                <button type="button" class="tag skill-btn" data-skill="JavaScript (ES6+)">JavaScript (ES6+)</button>
-                <button type="button" class="tag skill-btn" data-skill="React">React</button>
-                <button type="button" class="tag skill-btn" data-skill="WordPress">WordPress</button>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3 data-i18n="sg2_title">Datos &amp; Herramientas</h3>
-              <div class="tag-list">
-                <button type="button" class="tag skill-btn" data-skill="SQL">SQL</button>
-                <button type="button" class="tag skill-btn" data-skill="Git">Git</button>
-                <button type="button" class="tag skill-btn" data-skill="GitHub">GitHub</button>
-                <button type="button" class="tag skill-btn" data-skill="VS Code">VS Code</button>
-                <button type="button" class="tag skill-btn" data-skill="DevTools">DevTools</button>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3 data-i18n="sg3_title">Comunicación &amp; Creatividad</h3>
-              <div class="tag-list">
-                <button type="button" class="tag skill-btn" data-skill="Storytelling" data-i18n="sk_storytelling">Storytelling</button>
-                <button type="button" class="tag skill-btn" data-skill="Creatividad" data-i18n="sk_creativity">Creatividad</button>
-                <button type="button" class="tag skill-btn" data-skill="Diseño" data-i18n="sk_design">Diseño</button>
-                <button type="button" class="tag skill-btn" data-skill="UX/UI" data-i18n="sk_uxui">UX/UI</button>
-                <button type="button" class="tag skill-btn" data-skill="Marketing Digital" data-i18n="sk_marketing">Marketing Digital</button>
-                <button type="button" class="tag skill-btn" data-skill="Redacción Institucional" data-i18n="sk_writing">Redacción Institucional</button>
-                <button type="button" class="tag skill-btn" data-skill="Derechos de Autor" data-i18n="sk_ip">Derechos de Autor</button>
-                <button type="button" class="tag skill-btn" data-skill="Inglés C2" data-i18n="sk_english">Inglés C2</button>
-                <button type="button" class="tag skill-btn" data-skill="Atención al detalle" data-i18n="sk_detail">Atención al detalle</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proyectos seleccionados -->
-    <section id="proyectos" class="section container">
-      <div class="section-head reveal">
-        <h2 data-i18n="projects_title">Proyectos seleccionados</h2>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card tilt-card reveal" data-tilt>
-          <div class="project-preview preview-portfolio" aria-hidden="true">
-            <span class="preview-pill">.LY</span>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta">HTML • CSS • JS</div>
-              <h3 data-i18n="p1_title">Portafolio &amp; CV Interactivo</h3>
-              <p data-i18n="p1_desc">Este mismo sitio: diseño editorial Mobile-First sin librerías pesadas, selector bilingüe ES/EN, paralaje, efecto typewriter y CV interactivo.</p>
-            </div>
-            <div class="project-actions">
-              <a href="#inicio" class="text-link" data-i18n="project_link_self">Explorar esta página →</a>
-              <button type="button" class="case-btn" data-case="portfolio" data-i18n="case_btn">¿Cómo lo hice?</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card tilt-card reveal" data-tilt>
-          <div class="project-preview preview-aurora" aria-hidden="true">
-            <svg class="preview-icon" viewBox="0 0 64 64" fill="currentColor">
-              <path d="M21 8c-7 0-12 6-12 14 0 9 5 15 6 23 1 7 2 13 6 13 4 0 5-7 6-13 1-4 3-5 5-5s4 1 5 5c1 6 2 13 6 13 4 0 5-6 6-13 1-8 6-14 6-23 0-8-5-14-12-14-5 0-8 3-11 3s-6-3-11-3z"/>
-            </svg>
-            <span class="preview-title">Clínica Aurora</span>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta" data-i18n="p2_meta">Landing Clínica • UI/UX</div>
-              <h3>Clínica Dental Aurora</h3>
-              <p data-i18n="p2_desc">Sitio web ficticio para una clínica odontológica, con carrusel interactivo, contadores animados, acordeón de preguntas frecuentes, detalles con paralaje y formulario de citas.</p>
-            </div>
-            <div class="project-actions">
-              <a href="landing-corporativa.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
-              <button type="button" class="case-btn" data-case="aurora" data-i18n="case_btn">¿Cómo lo hice?</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card tilt-card reveal" data-tilt>
-          <div class="project-preview preview-cheryl" aria-hidden="true">
-            <svg class="preview-icon" viewBox="0 0 64 64" fill="none">
-              <path d="M32 10c6 8 11 17 12 28M32 10c-7 7-13 16-14 26" stroke="#FAF3EB" stroke-width="3.5" stroke-linecap="round"/>
-              <circle cx="18" cy="44" r="10" fill="#C41E3A"/>
-              <circle cx="44" cy="46" r="10" fill="#C41E3A"/>
-              <circle cx="15" cy="41" r="2.2" fill="#FFFFFF" opacity="0.7"/>
-            </svg>
-            <span class="preview-title">Cheryl <em style="color: #FF7A90;">Café</em></span>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-meta" data-i18n="p3_meta">JavaScript • E-commerce Demo</div>
+            <div class="card-body">
+              <span class="card-meta">E-Commerce Demo • 22 productos</span>
               <h3>Cheryl Café</h3>
-              <p data-i18n="p3_desc">Web interactiva para cafetería artesanal ficticia con menú filtrable de 22 productos, carrito lateral, ID de cliente aleatorio, animación de celebración y factura descargable en PDF.</p>
+              <p data-i18n="p3_desc">Una experiencia digital para una cafetería artesanal: catálogo filtrable de 22 productos, carrito interactivo y factura instantánea en PDF. ¿Tu negocio también necesita un catálogo o menú que venda por ti?</p>
+              <div class="card-actions">
+                <a href="panel-gestion.html" class="btn-organic btn-outline-light magnetic" data-i18n="view_proj">Ver proyecto ↗</a>
+                <button type="button" class="text-under case-btn" data-case="cheryl" data-i18n="case_btn">Historia</button>
+              </div>
             </div>
-            <div class="project-actions">
-              <a href="panel-gestion.html" class="text-link" data-i18n="project_link">Ver detalle →</a>
-              <button type="button" class="case-btn" data-case="cheryl" data-i18n="case_btn">¿Cómo lo hice?</button>
+          </article>
+
+          <!-- Proyecto 02: Clínica Dental Aurora -->
+          <article class="arch-card offset-down scroll-reveal">
+            <div class="card-arch-visual bg-aurora">
+              <img src="img/clinica-aurora.jpg" alt="Clínica Dental Aurora" class="card-bg-img">
+              <span class="arch-number">II</span>
+              <div class="arch-visual-text">Clínica<br><em>Aurora</em></div>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">Landing Clínica • UI/UX</span>
+              <h3>Clínica Dental Aurora</h3>
+              <p data-i18n="p2_desc">Una web pensada para transmitir calma desde el primer segundo. Estructura limpia, respuestas rápidas y agendamiento de citas sin fricciones.</p>
+              <div class="card-actions">
+                <a href="landing-corporativa.html" class="btn-organic btn-outline-light magnetic" data-i18n="view_proj">Ver proyecto ↗</a>
+                <button type="button" class="text-under case-btn" data-case="aurora" data-i18n="case_btn">Historia</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 03: .LY Studio -->
+          <article class="arch-card scroll-reveal">
+            <div class="card-arch-visual bg-ly">
+              <img src="img/flor-estudio.jpg" alt=".LY Studio" class="card-bg-img">
+              <span class="arch-number">III</span>
+              <div class="arch-visual-text">.LY<br><em>Studio</em></div>
+            </div>
+            <div class="card-body">
+              <span class="card-meta">Identidad &amp; Código • ES / EN</span>
+              <h3>.LY Studio</h3>
+              <p data-i18n="p1_desc">Mi propio espacio de experimentación: arquitectura orgánica en arcos, transiciones de color por sección, movimiento al scroll e identidad bilingüe ES/EN.</p>
+              <div class="card-actions">
+                <a href="#inicio" class="btn-organic btn-outline-light magnetic" data-i18n="back_top">Volver arriba ↑</a>
+                <button type="button" class="text-under case-btn" data-case="portfolio" data-i18n="case_btn">Historia</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel-dots" id="projDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Franja de Manifiesto -->
+    <section class="manifesto-band" data-section-theme="burgundy-dark">
+      <div class="container manifesto-inner scroll-reveal">
+        <span class="boho-eyebrow">✦ <span data-i18n="man_eyebrow">Criterio .LY</span></span>
+        <p class="manifesto-text" data-i18n-html="man_text">
+          Código limpio. <em>Criterio visual.</em><br>
+          Cero plantillas genéricas.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SERVICIOS EN 3 ARCOS (Crema Editorial) -->
+    <section id="servicios" class="section-band cream-band" data-section-theme="cream">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-serv interactive-pom" data-dx="-45" data-dy="55" data-rot="-35" aria-hidden="true">
+
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="boho-eyebrow dark-accent">✦ <span data-i18n="srv_eyebrow">Freelance</span></span>
+          <h2 class="section-title dark-title" data-i18n-html="srv_title">¿Qué puedo hacer por tu <em>negocio</em>?</h2>
+        </div>
+
+        <div class="services-arch-grid">
+          <article class="service-arch scroll-reveal">
+            <span class="srv-index">01</span>
+            <h3 data-i18n="srv1_title">Landing Page</h3>
+            <p data-i18n="srv1_desc">Una página clara y directa para presentar tus servicios, responder dudas y llevar clientes a tu WhatsApp.</p>
+            <a href="https://wa.me/18297029777?text=%C2%A1Hola%20Emely!%20Vi%20tu%20portafolio%20(.LY)%20y%20me%20interesa%20cotizar%20una%20Landing%20Page%20para%20mi%20negocio.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20trabajas%3F" target="_blank" rel="noopener noreferrer" class="btn-organic btn-burgundy magnetic" data-i18n="srv_cta">Cotizar idea ↗</a>
+          </article>
+
+          <article class="service-arch scroll-reveal">
+            <span class="srv-index">02</span>
+            <h3 data-i18n="srv2_title">Sitio Web / Catálogo</h3>
+            <p data-i18n="srv2_desc">Menús filtrables, galerías o páginas administrables en WordPress para mostrar lo que vendes con orden y estilo.</p>
+            <a href="https://wa.me/18297029777?text=%C2%A1Hola%20Emely!%20Vi%20tu%20portafolio%20(.LY)%20y%20mi%20negocio%20necesita%20un%20cat%C3%A1logo%20%2F%20men%C3%BA%20digital.%20%C2%BFPodemos%20hablar%20sobre%20mi%20idea%3F" target="_blank" rel="noopener noreferrer" class="btn-organic btn-burgundy magnetic" data-i18n="srv_cta">Cotizar idea ↗</a>
+          </article>
+
+          <article class="service-arch scroll-reveal">
+            <span class="srv-index">03</span>
+            <h3 data-i18n="srv3_title">Rediseño &amp; Glow Up</h3>
+            <p data-i18n="srv3_desc">Si tu web actual se desordena en celular o luce anticuada, la reorganizo para que funcione bien y destaque.</p>
+            <a href="https://wa.me/18297029777?text=%C2%A1Hola%20Emely!%20Vi%20tu%20portafolio%20(.LY)%20y%20me%20gustar%C3%ADa%20mejorar%20o%20redise%C3%B1ar%20mi%20p%C3%A1gina%20web%20actual.%20%C2%BFTienes%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" class="btn-organic btn-burgundy magnetic" data-i18n="srv_cta">Cotizar idea ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN A: POR QUÉ TRABAJAR CONMIGO (Verde Oliva) -->
+    <section id="por-que" class="section-band olive-band" data-section-theme="olive">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="boho-eyebrow">✦ <span data-i18n="why_eyebrow">Enfoque .LY</span></span>
+          <h2 class="section-title" data-i18n-html="why_title">Por qué trabajar <em>conmigo</em></h2>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card scroll-reveal">
+            <span class="why-num">I.</span>
+            <h3 data-i18n="why1_t">Estética con propósito</h3>
+            <p data-i18n="why1_d">No solo busco que se vea bonito: cada color, espacio y botón guía al visitante hacia una acción real.</p>
+          </article>
+          <article class="why-card scroll-reveal">
+            <span class="why-num">II.</span>
+            <h3 data-i18n="why2_t">Bilingüe ES / EN</h3>
+            <p data-i18n="why2_d">Puedo crear tu sitio en español, en inglés o en ambos idiomas con naturalidad y buena redacción.</p>
+          </article>
+          <article class="why-card scroll-reveal">
+            <span class="why-num">III.</span>
+            <h3 data-i18n="why3_t">Hecho para tu celular</h3>
+            <p data-i18n="why3_d">Diseño pensado primero para el tamaño donde realmente te encuentran tus clientes, rápido y sin enredos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PROCESO & SKILLS + BASE (Crema Editorial) -->
+    <section id="proceso" class="section-band cream-band cream-second" data-section-theme="cream">
+      <!-- 4 granadas en Proceso -->
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-proc-1 interactive-pom" data-dx="45" data-dy="-55" data-rot="38" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-proc-2 interactive-pom" data-dx="-40" data-dy="48" data-rot="-32" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-proc-3 interactive-pom" data-dx="35" data-dy="40" data-rot="44" aria-hidden="true">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-proc-4 interactive-pom" data-dx="-32" data-dy="-38" data-rot="-40" aria-hidden="true">
+
+      <div class="container split-boho">
+        <!-- Proceso fluido -->
+        <div class="process-col scroll-reveal">
+          <span class="boho-eyebrow dark-accent">✦ <span data-i18n="proc_label">Cómo trabajo</span></span>
+          <h2 class="section-title dark-title" data-i18n-html="proc_title">Un proceso con <em>ritmo</em></h2>
+
+          <div class="boho-steps">
+            <div class="boho-step">
+              <span class="step-italic">01</span>
+              <div>
+                <h4 data-i18n="pr1_t">Descubrir</h4>
+                <p data-i18n="pr1_d">Entender tu negocio, tus metas y qué necesita sentir tu cliente al entrar.</p>
+              </div>
+            </div>
+            <div class="boho-step">
+              <span class="step-italic">02</span>
+              <div>
+                <h4 data-i18n="pr2_t">Estructurar</h4>
+                <p data-i18n="pr2_d">Definir secciones claras, narrativa (storytelling) y orden visual.</p>
+              </div>
+            </div>
+            <div class="boho-step">
+              <span class="step-italic">03</span>
+              <div>
+                <h4 data-i18n="pr3_t">Diseñar</h4>
+                <p data-i18n="pr3_d">Combinar tipografía, color y espacio con calidez y sofisticación.</p>
+              </div>
+            </div>
+            <div class="boho-step">
+              <span class="step-italic">04</span>
+              <div>
+                <h4 data-i18n="pr4_t">Desarrollar</h4>
+                <p data-i18n="pr4_d">Código limpio, rápido y adaptable a compu, tablet y celular.</p>
+              </div>
             </div>
           </div>
-        </article>
+        </div>
+
+        <!-- Skills limpias con más espacio y aire -->
+        <div class="skills-col scroll-reveal" id="skills">
+          <span class="boho-eyebrow dark-accent">✦ <span data-i18n="tools_label">Herramientas &amp; skills</span></span>
+          <p class="skills-sub" data-i18n="skills_hint">Toca cualquiera para ver qué aporta a tu página.</p>
+
+          <div class="organic-pills">
+            <button type="button" class="pill-tag skill-btn" data-skill="HTML5">HTML5</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="CSS3">CSS3</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="JavaScript">JavaScript</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="React">React</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="WordPress">WordPress</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="UX/UI">UX / UI</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="Storytelling">Storytelling</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="Diseño">Diseño</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="SQL">SQL</button>
+            <button type="button" class="pill-tag skill-btn" data-skill="Inglés C2">Inglés C2</button>
+          </div>
+
+          <div class="base-blocks">
+            <span class="boho-eyebrow dark-accent" data-i18n="edu_label">Respaldo &amp; base</span>
+
+            <div class="base-item">
+              <h4 data-i18n="b1_t">Desarrollo de Aplicaciones Informáticas</h4>
+              <p data-i18n="b1_d">Base en programación web, multimedia y gestión de bases de datos (SQL).</p>
+            </div>
+            <div class="base-item">
+              <h4 data-i18n="b2_t">Estrategia de Marketing</h4>
+              <p data-i18n="b2_d">Criterio comercial para alinear cada sección de tu web con los objetivos reales de tu marca.</p>
+            </div>
+            <div class="base-item">
+              <h4 data-i18n="b3_t">Capacitaciones en Propiedad Intelectual (ONDA)</h4>
+              <p data-i18n="b3_d">Conocimiento sobre el buen uso de marcas, licencias y activos digitales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN B: PREGUNTAS FRECUENTES (Crema Editorial) -->
+    <section id="faq" class="section-band cream-band faq-band" data-section-theme="cream">
+      <div class="container faq-wrap scroll-reveal">
+        <span class="boho-eyebrow dark-accent">✦ <span data-i18n="faq_eyebrow">Dudas comunes</span></span>
+        <h2 class="section-title dark-title" data-i18n-html="faq_title">Preguntas <em>frecuentes</em></h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">¿Cuánto tarda tener mi página lista?</summary>
+            <p data-i18n="faq1_a">Una Landing Page suele tomar entre 5 y 10 días una vez tenemos los textos y fotos. Un sitio web o catálogo más amplio toma entre 2 y 3 semanas según el alcance.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">¿Necesito tener las fotos y textos antes de empezar?</summary>
+            <p data-i18n="faq2_a">Ayuda mucho si ya tienes material de tu marca, pero si te falta orden o redacción, te guío para estructurar los mensajes y elegir visuales que encajen con tu estilo.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">¿La página se podrá ver bien en celular y tablet?</summary>
+            <p data-i18n="faq3_a">Sí. Todos los sitios se prueban en computadora, tablet y celular para asegurar que los botones, textos y menús funcionen cómodamente.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">¿Cómo iniciamos un proyecto?</summary>
+            <p data-i18n="faq4_a">Escríbeme por WhatsApp o correo contándome brevemente qué haces y qué necesitas. A partir de ahí definimos propuesta, tiempos y arrancamos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: ADAPTABILIDAD (INTACTA) -->
+    <section id="responsive" class="section-band burgundy-dark-band" data-section-theme="burgundy-dark">
+      <img src="img/granada-diagonal.png" alt="" class="sec-pom sp-resp" data-dx="-55" data-dy="65" data-rot="-50" aria-hidden="true">
+
+      <div class="container resp-layout scroll-reveal">
+        <div class="resp-copy">
+          <span class="boho-eyebrow">✦ <span data-i18n="resp_label">Adaptabilidad</span></span>
+          <h2 class="section-title" data-i18n-html="resp_title">Una sola web,<br><em>todas tus pantallas.</em></h2>
+          <p class="resp-desc" data-i18n="resp_desc">La mayoría de tus clientes entran desde el celular. Cada sección se reorganiza sola para mantener lectura cómoda, botones claros y estética intacta en cualquier formato.</p>
+
+          <div class="device-pills">
+            <button type="button" class="sw-pill active" data-mode="desktop">Compu</button>
+            <button type="button" class="sw-pill" data-mode="tablet">Tablet</button>
+            <button type="button" class="sw-pill" data-mode="mobile">Celular</button>
+          </div>
+
+          <div class="resp-features">
+            <div class="rf-item">
+              <span class="rf-dot">✦</span>
+              <span data-i18n="rf_1">Diseño Mobile-First</span>
+            </div>
+            <div class="rf-item">
+              <span class="rf-dot">✦</span>
+              <span data-i18n="rf_2">Navegación fluida</span>
+            </div>
+            <div class="rf-item">
+              <span class="rf-dot">✦</span>
+              <span data-i18n="rf_3">Carga rápida y ligera</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="resp-stage">
+          <div class="morph-frame mode-desktop" id="morphFrame">
+            <div class="morph-top"><span>.LY</span></div>
+            <div class="morph-body">
+              <div class="m-bar"></div>
+              <div class="m-grid">
+                <div class="m-cell olive-c"></div>
+                <div class="m-cell burg-c"></div>
+                <div class="m-cell olive-c"></div>
+              </div>
+              <div class="m-lines">
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <p class="resp-caption" id="respCaption">Vista panorámica • 3 columnas amplias</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="contacto" class="site-footer">
-    <div class="container footer-inner reveal">
-      <h2 data-i18n="contact_title">¿Trabajamos juntos?</h2>
-      <p data-i18n="contact_desc">Abierta a nuevos proyectos, colaboraciones y oportunidades en agencias.</p>
+  <!-- SECCIÓN 6: FOOTER (Negro Editorial — sin espacio vacío innecesario al final) -->
+  <footer id="contacto" class="section-band editorial-footer" data-section-theme="noir">
+    <div class="container footer-center scroll-reveal">
+      <span class="boho-eyebrow">✦ <span data-i18n="foot_eyebrow">¿Listo para empezar?</span></span>
+      <h2 class="footer-title" data-i18n-html="foot_title">Creemos algo<br><em>inolvidable.</em></h2>
+      <p class="footer-copy" data-i18n="foot_copy">Disponible para proyectos freelance, landing pages y colaboraciones con marcas y estudios.</p>
 
       <div class="footer-actions">
-        <button class="btn btn-light magnetic" id="copyEmail" data-email="Emely.e.alberto@gmail.com" data-i18n="copy_email">
-          Copiar correo: Emely.e.alberto@gmail.com
+        <a href="https://wa.me/18297029777?text=%C2%A1Hola%20Emely!%20Vengo%20de%20tu%20portafolio%20(.LY)%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20web." target="_blank" rel="noopener noreferrer" class="btn-organic btn-cream magnetic">WhatsApp (829-702-9777) ↗</a>
+        <a href="https://www.instagram.com/pixe.ly_studio/" target="_blank" rel="noopener noreferrer" class="btn-organic btn-outline-light magnetic">Instagram (@pixe.ly_studio) ↗</a>
+        <button type="button" class="btn-organic btn-outline-light magnetic" id="copyEmail" data-email="Emely.e.alberto@gmail.com">
+          Emely.e.alberto@gmail.com
         </button>
-        <a href="https://wa.me/18297029777" target="_blank" rel="noopener noreferrer" class="btn btn-accent magnetic">
-          WhatsApp (829-702-9777)
-        </a>
-        <a href="https://www.instagram.com/pixe.ly_studio/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light magnetic">
-          Instagram (@pixe.ly_studio)
-        </a>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="year"></span> Emely Esther Alberto Castro</span>
-        <span data-i18n="footer_built">HTML, CSS &amp; JS</span>
+        <span>© <span id="year"></span> .LY — Emely Alberto</span>
+        <span>San Francisco de Macorís, RD</span>
       </div>
     </div>
   </footer>
 
-  <!-- Pop-up explicativo de habilidades -->
-  <div class="modal-backdrop" id="skillModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
-      <button type="button" class="modal-close" id="closeSkillModal" aria-label="Cerrar">&times;</button>
-      <span class="eyebrow" id="skillModalCategory">Habilidad</span>
-      <h3 id="skillModalTitle"></h3>
-      <p id="skillModalDesc"></p>
-      <p class="modal-use"><strong data-i18n="modal_use_label">Uso en proyectos:</strong> <span id="skillModalUse"></span></p>
-      <button type="button" class="btn btn-primary" id="skillModalDone" data-i18n="modal_done">Entendido</button>
-    </div>
-  </div>
-
-  <!-- Pop-up Caso de Estudio corto -->
-  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
-    <div class="modal-box case-box" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
-      <button type="button" class="modal-close" id="closeCaseModal" aria-label="Cerrar">&times;</button>
-      <span class="eyebrow" data-i18n="case_eyebrow">Caso de estudio</span>
-      <h3 id="caseModalTitle"></h3>
-
-      <div class="case-block">
-        <strong data-i18n="case_challenge_label">El reto</strong>
-        <p id="caseChallenge"></p>
-      </div>
-      <div class="case-block">
-        <strong data-i18n="case_solution_label">Qué resolví</strong>
-        <p id="caseSolution"></p>
-      </div>
-      <div class="case-block">
-        <strong data-i18n="case_stack_label">Qué usé</strong>
-        <div class="tag-list" id="caseStack"></div>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="caseModalDone" data-i18n="modal_done">Entendido</button>
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Cerrar">&times;</button>
+      <span class="boho-eyebrow" id="modalEyebrow">INFO</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <div class="modal-extra" id="modalExtra"></div>
+      <button type="button" class="btn-organic btn-cream" id="modalDone">Cerrar</button>
     </div>
   </div>
 
